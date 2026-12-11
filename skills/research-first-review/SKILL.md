@@ -57,6 +57,10 @@ Check every file in scope against:
   the installed libraries, the platform docs and the package registry yourself before reporting it, and cite what
   you found. For every library or framework in use, check for a recorded agent-skill lookup (workflow step 3): a
   skill found and the user's decision, or none found and the user's decision. A missing lookup is a must-fix.
+- **Library tooling** (step 3): files a library's CLI generates (project skeleton, config, components, modules,
+  migrations, upgrade changes) match what its command produces. Code copied from a template or sample, or retyped
+  where a generator, migration tool or codemod exists, is a must-fix; its fix names the command. Where the library
+  offers an MCP server that is configured, the decision record shows it was used.
 - **Structure** (step 5): the project's layers and dependency rule kept, business rules in the domain or
   application service of their feature, other features reached through their public service, names in the
   domain's language; SOLID; Clean Code.

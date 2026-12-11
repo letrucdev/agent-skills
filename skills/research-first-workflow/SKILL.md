@@ -1,6 +1,6 @@
 ---
 name: research-first-workflow
-description: A research-first way to build a feature, fix a bug or refactor in any codebase - first interview the user with the grilling skill until the requirements are clear, work on its own branch, read the official docs of the exact library versions in use and how well-maintained open-source projects solve the same problem, list what the change needs, use library features as documented and never hand-roll technical concerns such as dates and time zones, money, input formats or crypto, write an assessment before editing, then implement inside the project's existing structure with Clean Code, Clean Architecture, DDD and SOLID, user-facing strings in constants files, repeated logic in reusable functions, and merge only after review and passing tests. Use before any non-trivial change, and whenever a change touches a library or framework.
+description: A research-first way to build a feature, fix a bug or refactor in any codebase - first interview the user with the grilling skill until the requirements are clear, work on its own branch, read the official docs of the exact library versions in use and how well-maintained open-source projects solve the same problem, list what the change needs, use library features as documented, each library's MCP server and CLI generators instead of copied code, never hand-roll technical concerns such as dates and time zones, money, input formats or crypto, write an assessment before editing, then implement inside the project's existing structure with Clean Code, Clean Architecture, DDD and SOLID, user-facing strings in constants files, repeated logic in reusable functions, and merge only after review and passing tests. Use before any non-trivial change, and whenever a change touches a library or framework.
 ---
 
 # Research-first workflow
@@ -132,6 +132,25 @@ and check each candidate's quality the way find-skills says: install count, sour
   skill.
 - **No one can answer**: install nothing. Go on with the official documentation, and record the candidates and the
   open question in the assessment.
+
+**The library's own tooling instead of copied or hand-written code.** For each library or framework in use, check its
+documentation for these two kinds of tooling:
+
+- **An MCP server**, official or listed in its documentation, for example for docs lookup, code generation or
+  inspecting a running app.
+  - When it is already configured, use it for those jobs instead of guessing or reading files by hand.
+  - When it is not configured, propose it with its source and ask the user before adding it, because it changes the
+    agent's configuration.
+- **CLI commands** for creating, initialising, generating, updating, migrating and removing, for example
+  `npm create …`, `ng generate`, `nest g`, `flutter create`, `prisma migrate`, `rails generate`, `shadcn add`, or an
+  upgrade codemod.
+  - Use the command instead of copying a template or sample, or retyping the code the generator would write.
+  - Pass the project's options so the result follows its conventions, then adapt only what the project's rules
+    require.
+  - Ask the user before a command that deletes or resets data, such as dropping a database or resetting migrations.
+
+Record in the assessment which MCP servers and commands were used, and what was hand-written because the library
+offers no tooling for it.
 
 ## 4. Assess before editing
 

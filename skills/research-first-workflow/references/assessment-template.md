@@ -18,6 +18,10 @@ Write this before the first edit. Keep each part to a few lines.
 <What was searched for each part and concern (docs, registry queries, projects) and what was found. Required before
 any hand-written code.>
 
+**Library tooling**
+<MCP servers used (or proposed, with the user's answer) and CLI commands run (create, generate, migrate, update,
+remove); anything hand-written because the library has no tool for it.>
+
 **Agent skills for the libraries**
 | Library | Skill found (source, installs) or none | User's decision (install / create a project skill / docs only / pending) |
 |---|---|---|
