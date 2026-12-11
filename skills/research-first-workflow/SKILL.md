@@ -1,12 +1,23 @@
 ---
 name: research-first-workflow
-description: A research-first way to build a feature, fix a bug or refactor in any codebase - first interview the user with the grilling skill until the requirements are clear, work on its own branch, read the official docs of the exact library versions in use and how well-maintained open-source projects solve the same problem, list what the change needs, use library features as documented, each library's MCP server and CLI generators instead of copied code, never hand-roll technical concerns such as dates and time zones, money, input formats or crypto, named constants and enums instead of magic numbers and strings, write an assessment before editing, then implement inside the project's existing structure with Clean Code, Clean Architecture, DDD and SOLID, user-facing strings in constants files, repeated logic in reusable functions, and merge only after review and passing tests. Use before any non-trivial change, and whenever a change touches a library or framework.
+description: A research-first way to build a feature, fix a bug or refactor in any codebase - first interview the user with the grilling skill until the requirements are clear, work on its own branch, read the official docs of the exact library versions in use and how well-maintained open-source projects solve the same problem, list what the change needs, use library features as documented, each library's MCP server and CLI generators instead of copied code, never hand-roll technical concerns such as dates and time zones, money, input formats or crypto, named constants and enums instead of magic numbers and strings, comments only for the why, English for agents and documents, write an assessment before editing, then implement inside the project's existing structure with Clean Code, Clean Architecture, DDD and SOLID, user-facing strings in constants files, repeated logic in reusable functions, and merge only after review and passing tests. Use before any non-trivial change, and whenever a change touches a library or framework.
 ---
 
 # Research-first workflow
 
 Every non-trivial change follows the steps below in order. Do not edit code before step 4 is written down.
 Outside code is reference only: the project's own rules always win.
+
+**Languages.** Answer the user in the language the user writes in. Write in English everything else that the
+user did not ask to have in another language:
+
+- messages to other agents and subagents;
+- documents and records, such as the assessment, decision logs, conventions, READMEs, ADRs, code comments, commit
+  messages and PR descriptions;
+- examples.
+
+Write such a text in another language only when the user asks for it. User-facing texts of the product follow the
+language of its business documents (step 5).
 
 **The project's own instructions come first.** Before step 0, read the agent instruction files of the repository
 (`CLAUDE.md`, `AGENTS.md`, `.cursor/rules`, `.github/copilot-instructions.md`, `CONTRIBUTING.md`) and the
@@ -188,8 +199,8 @@ Keep the structure that exists; never introduce a new layering, framework or con
 - **SOLID**: one reason to change per class or function; depend on interfaces at boundaries to outside systems;
   extend through the library's extension points instead of editing shared code for one caller; no interface with
   a single speculative implementation.
-- **Clean Code**: intention-revealing names; small functions split by job, not by line count; comments only for
-  the why; no dead or commented-out code and no unused constants; errors handled where they can be handled, never
+- **Clean Code**: intention-revealing names; small functions split by job, not by line count; no dead or
+  commented-out code and no unused constants; errors handled where they can be handled, never
   swallowed silently. In addition:
   - Parse and validate input once, at the boundary, into typed values: value objects, enums, and the date and money
     types of the chosen libraries. Pass those inward instead of parsing the same string again in several layers.
@@ -199,6 +210,15 @@ Keep the structure that exists; never introduce a new layering, framework or con
   - Map to a business error code only the errors that mean it. Framework errors such as 413, 415 or 429 keep their
     own meaning.
   - Code that only tests need, such as a settable clock, lives in the test code, not in production classes.
+- **Comments only where the code cannot speak.** Names and small functions carry the meaning. When a function's
+  name and signature already tell its business purpose, as in `calculateRefund(booking, now)` or `isPeakHour(hour)`,
+  it gets no comment and no doc block that repeats it.
+  - Write a short comment, one line when possible, only for what the code cannot show. That means the why: a
+    business rule's source, a non-obvious constraint, a workaround and its reason, or a known limit.
+  - Never restate what the code does, narrate steps, keep commented-out code, or leave a change history in comments
+    (git keeps it).
+  - Doc comments on a public API are written only where the project's conventions or a published library require
+    them, and they state the contract, not the obvious.
 - **No magic numbers or magic strings.** A number or string that carries a business or technical meaning is a named
   constant or an enum member, defined once in the module that owns it. Such values include limits, durations,
   rates, percentages, decimal scales, sizes, ports, status values, keys, formats and time zones.

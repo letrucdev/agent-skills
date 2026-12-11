@@ -19,8 +19,8 @@ Use the project's existing holder first. These shapes are for when a holder must
 
 ## TypeScript / JavaScript (React, Vue, Node)
 
-- One `as const` object per app or feature, e.g. `export const S = { save: 'Lưu', … } as const`; functions for
-  texts with values: `bookingCancelled: (code: string) => \`Đã hủy đơn ${code}\``.
+- One `as const` object per app or feature, e.g. `export const S = { save: 'Save', … } as const`; functions for
+  texts with values: `bookingCancelled: (code: string) => \`Booking ${code} was cancelled\``.
 - With an i18n library already installed (i18next, react-intl, vue-i18n), use its message files and keys instead.
 - Enum-like values as `as const` objects with a same-named type, declared once where the API is described.
 
@@ -47,7 +47,7 @@ referred to everywhere: schema, calculation, migration and message.
   `HttpStatus`, `java.time` units and `ChronoUnit` replace raw numbers.
 - **TypeScript / JavaScript**: `export const BOOKING_LIMITS = { maxMinutes: Duration.fromObject({ hours: 4 }).as('minutes'), titleMax: 100 } as const`
   next to the rule; schemas use them (`z.string().max(BOOKING_LIMITS.titleMax)`); messages interpolate them
-  (`` `tối đa ${BOOKING_LIMITS.titleMax} ký tự` ``). Closed sets are
+  (`` `at most ${BOOKING_LIMITS.titleMax} characters` ``). Closed sets are
   `export const BookingStatus = { Confirmed: 'confirmed', Cancelled: 'cancelled' } as const` plus
   `type BookingStatus = (typeof BookingStatus)[keyof typeof BookingStatus]`, unless the project already uses TS `enum`.
   Use the framework's status constants (`HttpStatus.CONFLICT` in NestJS) instead of `409`.

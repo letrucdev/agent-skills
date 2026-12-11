@@ -70,7 +70,12 @@ Check every file in scope against:
   - only matching errors mapped to business error codes;
   - no test-only code in production classes;
   - no dead code, unused constants or generator leftovers;
-  - no build outputs or caches committed.
+  - no build outputs or caches committed;
+  - comments only for the why, kept short. A comment or doc block that restates what a self-explanatory name or
+    small function already says, narrates steps, or keeps commented-out code is a must-fix: delete it, or rename
+    the code so it reads without it;
+  - documents, records, comments, commit messages and examples in English unless the user asked for another
+    language.
 - **Strings and reuse** (step 5): user-facing texts and repeated literals in the area's constants file, not inline,
   all in the language of the business documents (framework default messages included); logic repeated in two or
   more places merged into one function or component in the layer that owns it.
