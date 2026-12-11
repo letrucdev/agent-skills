@@ -48,10 +48,22 @@ floating point for amounts.
 
 **Record**: each concern, its choice and the documentation URL.
 
-## 3. Agent skills for the libraries in use
+## 3. Agent skills for the libraries and the technical areas
 
-Look up an agent skill for each library or framework the change uses, installed or newly chosen, unless a skill for it
-is already installed:
+The workflow skill covers process and code style only; expertise comes from dedicated skills. Look up an agent skill,
+unless one is already installed, for:
+
+- each library or framework the change uses, installed or newly chosen;
+- each deep technical area the change touches: database design, migrations, indexes, locking and concurrency;
+  security (authentication, authorisation, secrets, OWASP risks); performance and caching; infrastructure, CI and
+  deployment; accessibility; and the internals of the framework in use.
+
+Search by the product and the area (`npx skills find postgres`, `npx skills find mysql`, `npx skills find owasp`,
+`npx skills find nestjs`), and prefer the skill published by the technology's own vendor or maintainers. For example,
+PostgreSQL work can use `supabase/agent-skills@supabase-postgres-best-practices`, Postgres best practices maintained by
+Supabase for Postgres anywhere.
+
+Steps:
 
 1. Install the `find-skills` skill if it is missing: `npx skills add https://github.com/vercel-labs/skills --skill
    find-skills`.
@@ -63,7 +75,8 @@ is already installed:
 The lookup always runs, also when no one can answer questions; only installing waits for the user.
 
 - **A skill is found**: show the user each candidate (name, source, installs, what it covers) and ask before installing
-  or using it. Install only what the user approves, and follow it within the project's rules.
+  or using it. Install only what the user approves. Load it before designing the part it covers, follow it within the
+  project's rules, and note which of its rules the change applies.
 - **No skill is found**: ask the user what they want, with a recommended answer. Possible answers: create a project
   skill for that library from its official documentation (with a skill-authoring skill such as `skill-creator` or
   `writing-for-agents`), go on with the official documentation only, or switch to a comparable library that has a
@@ -71,7 +84,7 @@ The lookup always runs, also when no one can answer questions; only installing w
 - **No one can answer**: install nothing, go on with the official documentation, and record the candidates and the
   open question.
 
-**Record**: a table of library, skill found (source, installs) or none, and the user's decision or "pending".
+**Record**: a table of library or area, skill found (source, installs) or none, and the user's decision or "pending".
 
 ## 4. The library's own tooling
 

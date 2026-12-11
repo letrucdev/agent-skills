@@ -61,7 +61,8 @@ record is a must-fix whose fix names the constant, enum, helper, library, comman
   - Look for the signs of hand-written technical concerns the file lists, such as date or number regexes, arithmetic
     on milliseconds or offsets, manual padding and floats for money.
   - Files a library's CLI generates match its command's output.
-  - Each library in use has a recorded agent-skill lookup and decision.
+  - Each library in use and each deep technical area touched (database, security, performance, infrastructure, …) has
+    a recorded agent-skill lookup and decision, and code in that area follows the installed skill's rules.
 - **Clean code** (`clean-code.md`, every section). Search the code in scope actively:
   - literals in conditions, calculations, schemas, annotations and messages (named values);
   - closed sets that are not enums, comparisons with literals, and repeated `switch` statements (enums);

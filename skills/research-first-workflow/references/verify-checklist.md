@@ -14,7 +14,7 @@ note in the report what could not be checked.
   rule in the documented order is the one reported.
 - **Concurrency holds.** When the documents promise a guarantee under concurrent requests, a test sends at least as
   many parallel requests as the connection pool allows and asserts the result. It also checks that no request fails
-  with a deadlock or timeout.
+  with a deadlock or timeout. How to get there (locks, constraints, retries) comes from the database skill found in step 3.
 - **Every line is live**: no dead code, unused constants, sample code or dependencies left by a generator, and no build
   outputs, caches or tool folders committed.
 - **Comments and records**: comments explain only the why; documents, records, comments and commit messages are in

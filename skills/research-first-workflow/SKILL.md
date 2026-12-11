@@ -9,6 +9,11 @@ description: A research-first way to build a feature, fix a bug or refactor in a
 Every non-trivial change follows the steps below in order, and code is edited only after step 4 is written down.
 Outside code is reference only: the project's own rules always win.
 
+**Scope.** This skill covers the workflow and the code style. The depth of a technical area comes from dedicated
+agent skills found and installed in step 3 and followed inside this workflow. Such areas include databases (schema,
+migrations, indexes, locking and concurrency), security, performance, infrastructure and deployment, accessibility,
+and a framework's internals.
+
 **Languages.** Answer the user in the language the user writes in. Write in English everything else the user did not
 ask to have in another language: messages to other agents and subagents; documents and records (the assessment,
 decision logs, conventions, READMEs, ADRs, code comments, commit messages, PR descriptions); examples. User-facing
@@ -101,7 +106,8 @@ For each, take the first that works:
 
 **Now read [references/library-first.md](references/library-first.md) and apply every section of it** before step 4.
 It covers four things: searching before choosing new code, technical concerns that always go to a library, looking up
-agent skills for every library in use with `find-skills`, and each library's MCP server and CLI generators. Each
+agent skills with `find-skills` for every library in use and every deep technical area the change touches (database,
+security, performance, infrastructure, …), and each library's MCP server and CLI generators. Each
 section ends with what to record in the assessment.
 
 ## 4. Assess before editing
