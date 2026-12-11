@@ -35,6 +35,33 @@ Use the project's existing holder first. These shapes are for when a holder must
 - iOS: `Localizable.strings` / String Catalogs with `String(localized:)`; Android: `res/values/strings.xml` with
   `getString(R.string.…)`. Do not hard-code text in views.
 
+## Named values and enums, by language
+
+Every value with a meaning (limit, duration, rate, scale, size, status, key, format, zone) is defined once and
+referred to everywhere: schema, calculation, migration and message.
+
+- **Java / Kotlin**: domain constants are `static final` fields in the class that owns the rule, for example
+  `Booking.MAX_DURATION = Duration.ofHours(4)` and `Money.SCALE = 2` with `RoundingMode.HALF_UP`. Closed sets are
+  enums carrying their data and behaviour: `enum ErrorCode { SLOT_TAKEN(HttpStatus.CONFLICT), … }` with
+  `ErrorCode.status()`. Bean Validation annotations take constants (`@Size(max = Booking.TITLE_MAX)`). Spring's
+  `HttpStatus`, `java.time` units and `ChronoUnit` replace raw numbers.
+- **TypeScript / JavaScript**: `export const BOOKING_LIMITS = { maxMinutes: Duration.fromObject({ hours: 4 }).as('minutes'), titleMax: 100 } as const`
+  next to the rule; schemas use them (`z.string().max(BOOKING_LIMITS.titleMax)`); messages interpolate them
+  (`` `tối đa ${BOOKING_LIMITS.titleMax} ký tự` ``). Closed sets are
+  `export const BookingStatus = { Confirmed: 'confirmed', Cancelled: 'cancelled' } as const` plus
+  `type BookingStatus = (typeof BookingStatus)[keyof typeof BookingStatus]`, unless the project already uses TS `enum`.
+  Use the framework's status constants (`HttpStatus.CONFLICT` in NestJS) instead of `409`.
+- **PHP / Laravel**: class constants (`public const TITLE_MAX = 100;`) on the domain class; backed enums for closed
+  sets (`enum BookingStatus: string { case Confirmed = 'confirmed'; … }`) with methods for their behaviour, cast on
+  the model (`protected $casts = ['status' => BookingStatus::class]`) and used in validation
+  (`Rule::enum(BookingStatus::class)`). Use `Symfony\Component\HttpFoundation\Response::HTTP_CONFLICT` and Carbon's
+  unit constants instead of raw numbers.
+- **Dart / Flutter**: `abstract final class BookingLimits { static const maxDuration = Duration(hours: 4); }` and
+  enhanced enums (`enum BookingStatus { confirmed('confirmed'); const BookingStatus(this.value); final String value; }`).
+- **SQL migrations**: column sizes and check constraints come from the same constants when the migration tool is code
+  (Laravel, TypeORM, Prisma schema comments, Flyway Java migrations); in plain SQL migrations, name the constraint and
+  reference the constant's name in a comment so a reviewer can match them.
+
 ## Reuse rules that apply everywhere
 
 - Search the repository before writing a helper; extend the existing one when it is close.

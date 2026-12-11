@@ -1,6 +1,6 @@
 ---
 name: research-first-workflow
-description: A research-first way to build a feature, fix a bug or refactor in any codebase - first interview the user with the grilling skill until the requirements are clear, work on its own branch, read the official docs of the exact library versions in use and how well-maintained open-source projects solve the same problem, list what the change needs, use library features as documented, each library's MCP server and CLI generators instead of copied code, never hand-roll technical concerns such as dates and time zones, money, input formats or crypto, write an assessment before editing, then implement inside the project's existing structure with Clean Code, Clean Architecture, DDD and SOLID, user-facing strings in constants files, repeated logic in reusable functions, and merge only after review and passing tests. Use before any non-trivial change, and whenever a change touches a library or framework.
+description: A research-first way to build a feature, fix a bug or refactor in any codebase - first interview the user with the grilling skill until the requirements are clear, work on its own branch, read the official docs of the exact library versions in use and how well-maintained open-source projects solve the same problem, list what the change needs, use library features as documented, each library's MCP server and CLI generators instead of copied code, never hand-roll technical concerns such as dates and time zones, money, input formats or crypto, named constants and enums instead of magic numbers and strings, write an assessment before editing, then implement inside the project's existing structure with Clean Code, Clean Architecture, DDD and SOLID, user-facing strings in constants files, repeated logic in reusable functions, and merge only after review and passing tests. Use before any non-trivial change, and whenever a change touches a library or framework.
 ---
 
 # Research-first workflow
@@ -90,7 +90,9 @@ library already does the job is found by searching outside the repository, not r
 - the package registry (npm, Maven Central, pub.dev, PyPI, …);
 - how well-maintained projects solve the same thing (step 2).
 
-Do this for every part and every technical concern below before choosing option 5. Record the searches and what they
+Do this for every part and every technical concern below before choosing option 5. Use the agent's web search and
+page-fetch tools (or a research subagent) for it: a registry query such as `npm view`, or reading the installed
+packages, shows versions, not how a problem is meant to be solved. Record the searches, with their URLs, and what they
 found in the assessment. New code is chosen only when the search found nothing that fits, and the assessment says
 what was searched.
 
@@ -122,7 +124,9 @@ documentation URL in the assessment.
 **Agent skills for the libraries in use.** Look for an agent skill for each library or framework the change uses,
 installed or newly chosen, unless a skill for it is already installed. Use the `find-skills` skill
 (`npx skills add https://github.com/vercel-labs/skills --skill find-skills`, then `npx skills find <library>`),
-and check each candidate's quality the way find-skills says: install count, source, stars.
+and check each candidate's quality the way find-skills says: install count, source, stars. The lookup always runs,
+even when no one can answer questions; only installing a skill waits for the user. A skill a generator installs (for
+example a framework CLI that adds its official agent skills) counts as found: report it like the others.
 
 - **A skill is found**: show the user each candidate (name, source, installs, what it covers) and ask before
   installing or using it. Install only what the user approves, and follow it within the project's rules.
@@ -147,6 +151,8 @@ documentation for these two kinds of tooling:
   - Use the command instead of copying a template or sample, or retyping the code the generator would write.
   - Pass the project's options so the result follows its conventions, then adapt only what the project's rules
     require.
+  - Afterwards remove what the project does not use (sample code, extra dependencies and scripts), and keep build
+    outputs, caches and tool folders out of git with `.gitignore`.
   - Ask the user before a command that deletes or resets data, such as dropping a database or resetting migrations.
 
 Record in the assessment which MCP servers and commands were used, and what was hand-written because the library
@@ -175,12 +181,43 @@ Keep the structure that exists; never introduce a new layering, framework or con
   cases orchestrate, adapters (controllers, message listeners, repositories, UI) translate to and from the outside.
   Business rules live in the domain or application service of their feature; another feature is reached through
   its public service, not its tables. Name things in the domain's language (the glossary or spec when one exists).
-  Respect any rule the project has about dependencies between feature packages or modules.
+  Respect any rule the project has about dependencies between feature packages or modules. Size the layers to the
+  project: a new or small project starts from the layout its framework's generator creates, and a port, repository
+  interface or factory is added only for a real boundary (database, external service, clock) or a second
+  implementation.
 - **SOLID**: one reason to change per class or function; depend on interfaces at boundaries to outside systems;
   extend through the library's extension points instead of editing shared code for one caller; no interface with
   a single speculative implementation.
 - **Clean Code**: intention-revealing names; small functions split by job, not by line count; comments only for
-  the why; no dead or commented-out code; errors handled where they can be handled, never swallowed silently.
+  the why; no dead or commented-out code and no unused constants; errors handled where they can be handled, never
+  swallowed silently. In addition:
+  - Parse and validate input once, at the boundary, into typed values: value objects, enums, and the date and money
+    types of the chosen libraries. Pass those inward instead of parsing the same string again in several layers.
+    Keep each rule's validation in one place, and check the rules in the order the business documents give.
+  - When a library has no direct API and a workaround is unavoidable, put it in one well-named function with a
+    comment on why and a test.
+  - Map to a business error code only the errors that mean it. Framework errors such as 413, 415 or 429 keep their
+    own meaning.
+  - Code that only tests need, such as a settable clock, lives in the test code, not in production classes.
+- **No magic numbers or magic strings.** A number or string that carries a business or technical meaning is a named
+  constant or an enum member, defined once in the module that owns it. Such values include limits, durations,
+  rates, percentages, decimal scales, sizes, ports, status values, keys, formats and time zones.
+  - Validation schemas, calculations, database column sizes (where the migration tool allows) and messages refer to
+    that one definition. A message that states a limit interpolates the constant instead of repeating the number.
+  - Prefer the units and constants the platform or library already defines over conversion numbers:
+    `Duration.ofHours(4)`, `ChronoUnit.MINUTES`, Luxon `Duration`, `CarbonInterface::MINUTES_PER_HOUR`, and the
+    framework's HTTP status constants. Write `toFixed(MONEY_SCALE)` with `MONEY_SCALE` defined once, not
+    `toFixed(2)` in several places.
+  - Allowed inline: `0`, `1` and `-1` used as identity, index or step; literals in tests and seed data; and a number
+    whose meaning a well-named call already states, such as `Duration.ofMinutes(15)` used once inside a constant's
+    definition.
+- **Enums for closed sets.** Statuses, error codes, roles, types and units are the language's enum: a backed enum in
+  PHP, an enum in Java or Kotlin, an enhanced enum in Dart, an `as const` object with its union type in TypeScript
+  (or a TS `enum` where the project already uses them).
+  - Behaviour that belongs to a member lives on the enum, for example an error code's HTTP status or a status's
+    label, instead of `switch` statements repeated across the code.
+  - Store the enum with the ORM's enum mapping, or a check constraint built from the same values.
+  - Compare against enum members, never against string or number literals.
 - **Strings live in constants files, not inline.** Every user-facing text, and every literal used in more than one
   place, comes from one constants file of its area instead of being written in a service, repository, controller,
   entity or UI widget:
@@ -194,6 +231,9 @@ Keep the structure that exists; never introduce a new layering, framework or con
   - A text that is also a lookup key of stored data is built from one constant on both sides.
   - Not moved: log messages, comments and docs, test data (tests keep asserting the literal text, not the constant),
     seed or demo data.
+  - Every user-facing text is in the language of the business documents, including the details inside a message
+    and the framework's default validation messages. Configure the framework's localisation instead of mixing
+    languages.
   - Language-specific shapes: [references/constants-and-reuse.md](references/constants-and-reuse.md).
 - **Reuse instead of repeat**: logic used in two or more places becomes one function or component in the layer
   that owns it (a domain method, an application helper, a shared module, a design-system widget). Search the
@@ -205,6 +245,14 @@ Keep the structure that exists; never introduce a new layering, framework or con
 - Add one focused test that fails without the change: a race gets a deterministic test with two transactions or
   threads, a rule gets an edge-case test. Prove it by running it once against the old code when the fix is subtle.
 - Run the tests of what changed first. Run whole suites when the project's rules allow it or the user asks.
+- Before reporting, check what the tests do not show:
+  - The runtime requirements the code relies on are declared in the project's manifest or setup. These include the
+    language version, extensions (for example `ext-bcmath`), and database extensions and privileges.
+  - Defaults and fallbacks in the business documents are followed literally. For example, when the documents say
+    "otherwise use the system clock", an invalid value falls back instead of crashing.
+  - Every input the documents provide is honoured. For example, when connection settings come both as one URL and
+    as separate variables, both forms work.
+  - No dead code, unused constants or generator leftovers remain.
 - Update what the change makes stale: conventions docs, feature docs, the decision log (a new entry for an approved
   behaviour change), generated documents and their sources.
 - In the report, list the sources used (URLs), the option chosen and why, what was tested, and what could not be

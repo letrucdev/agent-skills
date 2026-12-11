@@ -63,9 +63,26 @@ Check every file in scope against:
   offers an MCP server that is configured, the decision record shows it was used.
 - **Structure** (step 5): the project's layers and dependency rule kept, business rules in the domain or
   application service of their feature, other features reached through their public service, names in the
-  domain's language; SOLID; Clean Code.
-- **Strings and reuse** (step 5): user-facing texts and repeated literals in the area's constants file, not inline;
-  logic repeated in two or more places merged into one function or component in the layer that owns it.
+  domain's language; layers sized to the project (no port or factory without a real boundary); SOLID; Clean Code.
+  Also check:
+  - input parsed once at the boundary into typed values, and not re-parsed in inner layers;
+  - each rule validated in one place and in the documented order;
+  - only matching errors mapped to business error codes;
+  - no test-only code in production classes;
+  - no dead code, unused constants or generator leftovers;
+  - no build outputs or caches committed.
+- **Strings and reuse** (step 5): user-facing texts and repeated literals in the area's constants file, not inline,
+  all in the language of the business documents (framework default messages included); logic repeated in two or
+  more places merged into one function or component in the layer that owns it.
+- **Magic numbers and enums** (step 5): search the code in scope for numeric and string literals in conditions,
+  calculations, schemas, annotations and messages. Each value with a business or technical meaning that is not a
+  named constant or enum member is a must-fix, and so is a message that repeats a limit instead of interpolating its
+  constant. A closed set (status, error code, role, type) that is not an enum, a comparison with a literal instead of
+  an enum member, and a `switch` repeated where behaviour belongs on the enum are also must-fix. Each fix names the
+  constant or enum and the module that should own it.
+- **Before-done checks** (step 6): runtime requirements (language version, extensions, database extensions and
+  privileges) declared; defaults and fallbacks of the business documents followed literally; every input the
+  documents provide honoured.
 - **Business**: every rule, state, limit, permission and message in the business sources is implemented correctly
   in scope; nothing in scope contradicts them; nothing is built that they do not ask for. Quote the document line
   for each finding.
