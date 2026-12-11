@@ -1,6 +1,7 @@
 ---
 name: research-first-review
-description: Review the current changes or existing code of a project against the research-first-workflow skill, the project's own conventions and its business documents, and list every non-compliance as a bullet to fix. Deviations backed by a written decision are reported as intentional; anything else must be brought into line. Run it as a slash command.
+description: Review the current changes or existing code of a project against the research-first-workflow skill, the project's own conventions and its business documents, and list every non-compliance as a bullet to fix. Deviations backed by a written decision are reported as intentional; anything else must be brought into line. Run it on request: /research-first-review in Claude Code, $research-first-review in Codex.
+compatibility: Any Agent Skills client. Needs git and the research-first-workflow skill, and web search to cite sources. Meant to run only on request; agents/openai.yaml turns off implicit use in Codex, and disable-model-invocation does so in Claude Code.
 disable-model-invocation: true
 argument-hint: "[git ref | path | all]"
 ---
@@ -11,14 +12,16 @@ A read-only review. It finds and explains problems; it does not edit code. Write
 
 ## 1. Pin the scope
 
-Read the argument the user typed after the command:
+Read the scope the user gave: the argument after the command (`/research-first-review main` in Claude Code), or the
+words of the request in agents without arguments (`$research-first-review on main` in Codex):
 
 - **Nothing**: the uncommitted changes plus the commits of the current branch since it left the default branch
   (`git diff $(git merge-base HEAD <default>)` and `git status`). On the default branch with a clean tree, ask
   whether to review the last commit or the whole project.
 - **A git ref** (`main`, a SHA, `HEAD~3`): `git diff <ref>` (working tree included) and `git log <ref>..HEAD`.
 - **A path, or `all`**: the existing code under that path, or the whole project (audit mode). In audit mode on a
-  large project, review one feature or module per sub-agent in parallel.
+  large project, review one feature or module per subagent in parallel when the agent supports subagents, otherwise one after
+  another.
 
 Confirm the ref resolves and the scope is not empty before going further.
 
@@ -29,8 +32,9 @@ by a term that is unfamiliar or open to more than one reading (a business term, 
 Clean Architecture), read its authoritative source and cite it. When the source and the project disagree, or it is
 still unclear, list it under "Questions for the user" and ask for the documents the user follows.
 
-1. **Rules**: invoke the `research-first-workflow` skill, then read its three rule files in the skill's folder:
-   `references/library-first.md`, `references/clean-code.md` and `references/verify-checklist.md`. Its steps 0-6 and
+1. **Rules**: load the `research-first-workflow` skill (invoke it, or read its `SKILL.md` where the agent installs
+   skills, such as `.claude/skills/`, `.agents/skills/` or `.cursor/skills/`), then read its three rule files in that
+   folder: `references/library-first.md`, `references/clean-code.md` and `references/verify-checklist.md`. Its steps 0-6 and
    every rule in those files are the checklist. If the skill is not installed, tell the user to install it
    (`npx skills add https://github.com/letrucdev/agent-skills --skill research-first-workflow`) and stop.
 2. **The project's own conventions**: `CLAUDE.md`, `AGENTS.md`, `.cursor/rules`, `.github/copilot-instructions.md`,

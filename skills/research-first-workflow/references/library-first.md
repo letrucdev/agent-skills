@@ -14,7 +14,8 @@ searching outside the repository. Search, with the web search and page-fetch too
 
 A registry query such as `npm view`, or reading the installed packages, shows versions; it is a complement to the web
 search, which shows how a problem is meant to be solved. Search for every part and every technical concern before
-choosing new code, and choose new code only when the search found nothing that fits.
+choosing new code, and choose new code only when the search found nothing that fits. When the agent has no web
+access, say so and ask the user for the documents or URLs instead.
 
 **Record**: each search (query or URL) and what it found.
 

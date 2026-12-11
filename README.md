@@ -5,7 +5,7 @@ Skills for coding agents (Claude Code, Codex, Cursor and the other agents the `s
 | Skill | What it does |
 |---|---|
 | [`research-first-workflow`](skills/research-first-workflow/SKILL.md) | Interview the user first (`grilling` from mattpocock/skills) until the requirements are clear; search unclear terms and principles (SOLID, DDD, …) at their source before using them, then confirm them with the user; branch per change; read the official docs of the versions in use and well-maintained open-source projects first; search outside before deciding whether a library or platform API already does the job, and never hand-roll technical concerns (dates and time zones, money, input formats, crypto…); look up agent skills for every library in use with `find-skills` and ask before using one, or ask what to do when none exists; use the library's MCP server and its own CLI commands (create, generate, migrate, update, remove) instead of copying templates or hand-writing what they produce; write an assessment before editing; Clean Code, Clean Architecture, DDD and SOLID inside the project's structure; user-facing strings in constants files; named constants and enums instead of magic numbers and strings; comments only for the why; reply in the user's language, English for agents, documents and examples; reusable functions instead of repeats; merge after review and passing tests. |
-| [`research-first-review`](skills/research-first-review/SKILL.md) | Slash command `/research-first-review [git ref \| path \| all]`: reviews the current changes or existing code against `research-first-workflow`, the project's conventions and its business documents; lists each non-compliance as a bullet with the fix, and reports deviations backed by a written decision as intentional. |
+| [`research-first-review`](skills/research-first-review/SKILL.md) Run on request (`/research-first-review [git ref \| path \| all]` in Claude Code, `$research-first-review` in Codex): reviews the current changes or existing code against `research-first-workflow`, the project's conventions and its business documents; lists each non-compliance as a bullet with the fix, and reports deviations backed by a written decision as intentional. |
 
 ## Install
 
@@ -27,6 +27,29 @@ Useful options of the [`skills` CLI](https://github.com/vercel-labs/skills):
 - `npx skills add https://github.com/letrucdev/agent-skills --list` lists the skills in this repository.
 - `npx skills update` brings installed skills up to date with this repository.
 
+## Agents
+
+Both skills follow the open [Agent Skills specification](https://agentskills.io/specification): a `SKILL.md` with
+`name` and `description`, plus `references/` loaded when a step needs them. They work in any client of the standard;
+the `skills` CLI installs them where each agent looks ([full list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)):
+
+| Agent | `-a` value | Project folder | Workflow | Review |
+|---|---|---|---|---|
+| Claude Code | `claude-code` | `.claude/skills/` | used automatically, or `/research-first-workflow` | `/research-first-review [ref \| path \| all]` |
+| Codex | `codex` | `.agents/skills/` | used automatically, or `$research-first-workflow` | `$research-first-review` with the scope in words, or pick it in `/skills` |
+| Cursor | `cursor` | `.agents/skills/` | used automatically | ask for it by name, with the scope |
+| Gemini CLI | `gemini-cli` | `.agents/skills/` | used automatically | ask for it by name, with the scope |
+| GitHub Copilot | `github-copilot` | `.agents/skills/` | used automatically | ask for it by name, with the scope |
+| OpenCode | `opencode` | `.agents/skills/` | used automatically | ask for it by name, with the scope |
+
+- The review runs only when asked: `disable-model-invocation` does this in Claude Code, and
+  `research-first-review/agents/openai.yaml` (`allow_implicit_invocation: false`) does it in Codex. Other agents ignore
+  both, so they may also pick the review on their own when a request matches its description.
+- Where an agent cannot invoke one skill from another, the skills fall back to reading the other skill's `SKILL.md`.
+  Where it has no web search, they ask you for the documents or URLs.
+- The skills were benchmarked only with Claude Code; behaviour in
+  other agents is expected from the specification, not measured.
+
 ## Using it in a project
 
 The skill defers to the project's own instruction files (`CLAUDE.md`, `AGENTS.md`, conventions docs). Put the
@@ -37,8 +60,8 @@ live. A line in `CLAUDE.md` or `AGENTS.md` such as
 
 makes the agent use it for every change.
 
-To check compliance, type `/research-first-review` (current branch and uncommitted changes),
-`/research-first-review main` (changes since a ref), or `/research-first-review src/orders` or
-`/research-first-review all` (existing code). A deviation counts as intentional only when it is written down with
+To check compliance, run the review with a scope: nothing (current branch and uncommitted changes), a git ref such
+as `main` (changes since it), or a path such as `src/orders` or `all` (existing code). In Claude Code that is
+`/research-first-review main`; in Codex, `$research-first-review on main`. A deviation counts as intentional only when it is written down with
 its reason in an ADR, a decisions file, the instruction files, a commit message or a code comment; everything else
 is listed as must fix.
