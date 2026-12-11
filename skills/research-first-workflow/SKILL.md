@@ -1,6 +1,6 @@
 ---
 name: research-first-workflow
-description: A research-first way to build a feature, fix a bug or refactor in any codebase - first interview the user with the grilling skill until the requirements are clear, work on its own branch, read the official docs of the exact library versions in use and how well-maintained open-source projects solve the same problem, list what the change needs, use library features as documented, write an assessment before editing, then implement inside the project's existing structure with Clean Code, Clean Architecture, DDD and SOLID, user-facing strings in constants files, repeated logic in reusable functions, and merge only after review and passing tests. Use before any non-trivial change, and whenever a change touches a library or framework.
+description: A research-first way to build a feature, fix a bug or refactor in any codebase - first interview the user with the grilling skill until the requirements are clear, work on its own branch, read the official docs of the exact library versions in use and how well-maintained open-source projects solve the same problem, list what the change needs, use library features as documented and never hand-roll technical concerns such as dates and time zones, money, input formats or crypto, write an assessment before editing, then implement inside the project's existing structure with Clean Code, Clean Architecture, DDD and SOLID, user-facing strings in constants files, repeated logic in reusable functions, and merge only after review and passing tests. Use before any non-trivial change, and whenever a change touches a library or framework.
 ---
 
 # Research-first workflow
@@ -77,8 +77,35 @@ part decide, in this order:
 3. A feature of a library already installed: use it exactly as its documentation describes (annotations,
    configuration, extension points). Never re-implement what the library does.
 4. A maintained library not yet installed: propose it with the reason and check it supports the project's
-   platforms and build tools; ask before adding it.
+   platforms and build tools; ask before adding it. When no one can answer (the user said to work alone, or the
+   run is unattended), pick the best-documented maintained option and record the choice and why in the
+   assessment.
 5. Only then: new code, as little as fully solves the problem.
+
+**Technical concerns never get hand-written code.** Besides the parts above, list the technical concerns the change
+touches:
+
+- dates, times and time zones (parsing, formatting, offsets, calendar arithmetic);
+- money and decimals;
+- input formats (ISO dates, email, phone, URL, UUID);
+- IDs;
+- internationalisation (plurals, number and date formats);
+- file and data formats (CSV, YAML, JSON Schema);
+- crypto, hashing and random tokens;
+- HTTP retries, timeouts and rate limits.
+
+For each concern take the first of these that works:
+
+1. A feature of a library already installed, for example a validation library's ISO date-time and date
+   validators.
+2. The platform's standard API, for example `Intl`, `Temporal` where the runtime ships it, `crypto.randomUUID` or
+   `URL`.
+3. A maintained library for that concern, for example Luxon or date-fns-tz for time zones, or a decimal library
+   for money.
+
+A hand-written regex parser, offset arithmetic in milliseconds, manual zero-padding or formatting, or a home-made
+implementation of any of these concerns is a defect even when the tests pass. Name each concern, its choice and the
+documentation URL in the assessment.
 
 ## 4. Assess before editing
 

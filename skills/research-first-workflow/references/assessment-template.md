@@ -9,6 +9,11 @@ Write this before the first edit. Keep each part to a few lines.
 **Versions in use**
 <library@version from the lock or build file, for each library involved>
 
+**Technical concerns**
+| Concern | Choice: installed library feature / platform API / new maintained library | Source |
+|---|---|---|
+| <e.g. date-time parsing and time zone> | <e.g. zod `z.iso.datetime({ offset: true })` + Luxon `DateTime.setZone`> | <URL> |
+
 **Options**
 1. <Option> — <how it works in one line>. Source: <URL>. Fits / breaks: <project rule it follows or breaks>.
 2. <Option> — … Source: <URL>. Fits / breaks: …

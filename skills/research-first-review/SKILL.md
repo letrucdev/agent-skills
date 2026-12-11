@@ -48,6 +48,11 @@ Check every file in scope against:
 - **Libraries** (steps 2, 3): library features used as documented for the version in the lock or build file; no
   re-implementation of what an installed library or the codebase already provides; no new dependency without a
   reason. When unsure, check the official docs of that version and cite the URL.
+- **Technical concerns** (step 3): the concerns the workflow lists (dates and time zones, money, input formats,
+  IDs, i18n, file formats, crypto, retries) are handled by an installed library feature, the platform's standard
+  API or a maintained library. Search for the signs of hand-written code: regexes for date or number formats, `+`
+  or `*` arithmetic on milliseconds or offsets, manual `padStart` formatting, home-made parsers. Each one is a
+  must-fix, and its fix names the feature, API or library to use, with its documentation URL.
 - **Structure** (step 5): the project's layers and dependency rule kept, business rules in the domain or
   application service of their feature, other features reached through their public service, names in the
   domain's language; SOLID; Clean Code.
