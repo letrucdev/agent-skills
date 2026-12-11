@@ -1,6 +1,6 @@
 ---
 name: research-first-workflow
-description: A research-first way to build a feature, fix a bug or refactor in any codebase - work on its own branch, read the official docs of the exact library versions in use and how well-maintained open-source projects solve the same problem, list what the change needs, use library features as documented, write an assessment before editing, then implement inside the project's existing structure with Clean Code, Clean Architecture, DDD and SOLID, user-facing strings in constants files, repeated logic in reusable functions, and merge only after review and passing tests. Use before any non-trivial change, and whenever a change touches a library or framework.
+description: A research-first way to build a feature, fix a bug or refactor in any codebase - first interview the user with the grilling skill until the requirements are clear, work on its own branch, read the official docs of the exact library versions in use and how well-maintained open-source projects solve the same problem, list what the change needs, use library features as documented, write an assessment before editing, then implement inside the project's existing structure with Clean Code, Clean Architecture, DDD and SOLID, user-facing strings in constants files, repeated logic in reusable functions, and merge only after review and passing tests. Use before any non-trivial change, and whenever a change touches a library or framework.
 ---
 
 # Research-first workflow
@@ -14,6 +14,15 @@ conventions or architecture docs they point to. Where they are more specific tha
 commands, where constants live, which layers exist, what needs the user's approval), follow them. Where this skill
 asks for something the project has no rule for yet, propose the rule to the user and record it in the project's
 conventions file once it is approved.
+
+**Then interview the user before any work.** Invoke the `grilling` skill from
+[mattpocock/skills](https://github.com/mattpocock/skills) (the model-invocable core of its `grill-me` and
+`grill-with-docs`) to settle the goal, scope, constraints, edge cases and what "done" means. Also invoke
+`domain-modeling` from the same repository when the project keeps a glossary or ADRs. Look up facts in the code
+yourself instead of asking; put only decisions to the user. Do not start step 0 until the user confirms the shared
+understanding, and carry the answers into steps 3 and 4. If `grilling` is not installed, ask the user to install it
+(`npx skills add https://github.com/mattpocock/skills --skill grilling`); meanwhile interview the same way: rounds
+of numbered questions, each with your recommended answer, until no decision is left open.
 
 ## 0. Work on a branch
 
