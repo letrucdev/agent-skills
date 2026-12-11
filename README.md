@@ -4,13 +4,19 @@ Skills for coding agents (Claude Code, Codex, Cursor and the other agents the `s
 
 | Skill | What it does |
 |---|---|
-| [`research-first-workflow`](skills/research-first-workflow/SKILL.md) | Branch per change; read the official docs of the versions in use and well-maintained open-source projects first; write an assessment before editing; Clean Code, Clean Architecture, DDD and SOLID inside the project's structure; user-facing strings in constants files; reusable functions instead of repeats; merge after review and passing tests. |
+| [`research-first-workflow`](skills/research-first-workflow/SKILL.md) | Interview the user first (`grilling` from mattpocock/skills) until the requirements are clear; branch per change; read the official docs of the versions in use and well-maintained open-source projects first; write an assessment before editing; Clean Code, Clean Architecture, DDD and SOLID inside the project's structure; user-facing strings in constants files; reusable functions instead of repeats; merge after review and passing tests. |
+| [`research-first-review`](skills/research-first-review/SKILL.md) | Slash command `/research-first-review [git ref \| path \| all]`: reviews the current changes or existing code against `research-first-workflow`, the project's conventions and its business documents; lists each non-compliance as a bullet with the fix, and reports deviations backed by a written decision as intentional. |
 
 ## Install
 
 ```bash
-npx skills add https://github.com/letrucdev/agent-skills --skill research-first-workflow
+npx skills add https://github.com/letrucdev/agent-skills --skill research-first-workflow research-first-review
+# the interview step uses these two skills from mattpocock/skills
+npx skills add https://github.com/mattpocock/skills --skill grilling domain-modeling
 ```
+
+Claude Code users who already have the `mattpocock-skills` plugin (`claude plugin install
+mattpocock-skills@claude-plugins-official`) can skip the second command.
 
 Useful options of the [`skills` CLI](https://github.com/vercel-labs/skills):
 
@@ -28,3 +34,9 @@ live. A line in `CLAUDE.md` or `AGENTS.md` such as
 > Every feature, fix or refactor follows the `research-first-workflow` skill.
 
 makes the agent use it for every change.
+
+To check compliance, type `/research-first-review` (current branch and uncommitted changes),
+`/research-first-review main` (changes since a ref), or `/research-first-review src/orders` or
+`/research-first-review all` (existing code). A deviation counts as intentional only when it is written down with
+its reason in an ADR, a decisions file, the instruction files, a commit message or a code comment; everything else
+is listed as must fix.
