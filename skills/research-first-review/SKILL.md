@@ -1,6 +1,6 @@
 ---
 name: research-first-review
-description: Review the current changes or existing code of a project against the research-first-workflow skill, the project's own conventions and its business documents, and list every non-compliance as a bullet to fix. Deviations backed by a written decision are reported as intentional; anything else must be brought into line. Run it on request: /research-first-review in Claude Code, $research-first-review in Codex.
+description: Review the current changes or existing code of a project against the research-first-workflow skill, the project's own conventions and its business documents, and list every non-compliance as a bullet to fix. Deviations backed by a written decision are reported as intentional; anything else must be brought into line. Run it only on request, with /research-first-review in Claude Code or $research-first-review in Codex.
 compatibility: Any Agent Skills client. Needs git and the research-first-workflow skill, and web search to cite sources. Meant to run only on request; agents/openai.yaml turns off implicit use in Codex, and disable-model-invocation does so in Claude Code.
 disable-model-invocation: true
 argument-hint: "[git ref | path | all]"
