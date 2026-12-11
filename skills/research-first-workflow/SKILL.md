@@ -1,6 +1,6 @@
 ---
 name: research-first-workflow
-description: A research-first way to build a feature, fix a bug or refactor in any codebase - interview the user first, work on a branch, research the official docs of the versions in use and how well-maintained projects solve the same problem, reuse libraries, framework tooling and agent skills instead of hand-written code, assess before editing, implement with Clean Code inside the project's structure (named constants and enums, comments only for the why), and merge only after review and passing tests. Use before any non-trivial change, and whenever a change touches a library or framework.
+description: A research-first way to build a feature, fix a bug or refactor in any codebase - interview the user first (unclear terms and principles searched, then confirmed with the user), work on a branch, research the official docs of the versions in use and how well-maintained projects solve the same problem, reuse libraries, framework tooling and agent skills instead of hand-written code, assess before editing, implement with Clean Code inside the project's structure (named constants and enums, comments only for the why), and merge only after review and passing tests. Use before any non-trivial change, and whenever a change touches a library or framework.
 ---
 
 # Research-first workflow
@@ -19,6 +19,20 @@ conventions or architecture docs they point to. Where they are more specific tha
 commands, where constants live, which layers exist, what needs the user's approval), follow them. Where this skill
 asks for something the project has no rule for yet, propose the rule to the user and record it in the project's
 conventions file once it is approved.
+
+**Search unclear terms first, then confirm them with the user.** This covers every term, keyword or requirement that
+is unfamiliar, broad or open to more than one reading. It may come from the user's request, the business documents or
+this skill; the principles SOLID, Clean Code, Clean Architecture and DDD are included.
+
+1. Look it up before using it: read the authoritative source (the author's own definition, the official
+   documentation or the standard) with the web search and page-fetch tools, and keep the URL. Your own memory does
+   not settle a term.
+2. Ask the user, in the interview below, when the term is still unclear after searching, when sources disagree, or
+   when it can be applied in more than one way and the project's documents do not say which. Give your understanding
+   with its source and a recommended reading.
+3. Invite the user to share the documents, standards or examples they follow for it, and use those first.
+4. When no one can answer, use the authoritative definition and record the term, its source and the open question in
+   the decision log.
 
 **Then interview the user before any work.** Invoke the `grilling` skill from
 [mattpocock/skills](https://github.com/mattpocock/skills) (the model-invocable core of its `grill-me` and

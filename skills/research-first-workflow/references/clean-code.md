@@ -3,6 +3,23 @@
 Apply every rule here during step 5. The project's own conventions win where they are more specific. Use the
 project's existing holders, layers and patterns first; the shapes in "By language" are for when one must be created.
 
+## Sources for the principles
+
+Read the definition at its source before applying a principle. Documents the user or the project supplied come
+first; these sources come next.
+
+- Clean Architecture: Robert C. Martin, "The Clean Architecture" (2012),
+  https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html, and his book *Clean Architecture*
+  (2017).
+- SOLID: Robert C. Martin, "Solid Relevance" (2020), https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html.
+- Clean Code: Robert C. Martin, *Clean Code: A Handbook of Agile Software Craftsmanship* (2008).
+- DDD: Eric Evans, *Domain-Driven Design Reference* (2015, CC BY 4.0),
+  https://domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf, and Martin Fowler's summary,
+  https://martinfowler.com/bliki/DomainDrivenDesign.html.
+
+When the project applies a principle in its own way (its layers, its aggregate rules), follow the project and ask the
+user where the two differ.
+
 ## Structure
 
 - **Clean Architecture and DDD**: find the project's layers (for example domain, application, infrastructure or web;

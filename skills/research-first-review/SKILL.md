@@ -24,7 +24,10 @@ Confirm the ref resolves and the scope is not empty before going further.
 
 ## 2. Gather the yardsticks
 
-Read all of these before judging any line. Facts come from files, not from the user.
+Read all of these before judging any line. Facts come from files and searches, not from memory. Before you judge code
+by a term that is unfamiliar or open to more than one reading (a business term, a pattern, a principle such as DDD or
+Clean Architecture), read its authoritative source and cite it. When the source and the project disagree, or it is
+still unclear, list it under "Questions for the user" and ask for the documents the user follows.
 
 1. **Rules**: invoke the `research-first-workflow` skill, then read its three rule files in the skill's folder:
    `references/library-first.md`, `references/clean-code.md` and `references/verify-checklist.md`. Its steps 0-6 and
