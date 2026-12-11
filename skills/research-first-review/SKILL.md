@@ -53,6 +53,10 @@ Check every file in scope against:
   API or a maintained library. Search for the signs of hand-written code: regexes for date or number formats, `+`
   or `*` arithmetic on milliseconds or offsets, manual `padStart` formatting, home-made parsers. Each one is a
   must-fix, and its fix names the feature, API or library to use, with its documentation URL.
+- **Searched, not assumed**: for every piece of hand-written code that could be a library's job, search the docs of
+  the installed libraries, the platform docs and the package registry yourself before reporting it, and cite what
+  you found. For every library or framework in use, check for a recorded agent-skill lookup (workflow step 3): a
+  skill found and the user's decision, or none found and the user's decision. A missing lookup is a must-fix.
 - **Structure** (step 5): the project's layers and dependency rule kept, business rules in the domain or
   application service of their feature, other features reached through their public service, names in the
   domain's language; SOLID; Clean Code.

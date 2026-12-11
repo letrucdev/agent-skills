@@ -4,7 +4,7 @@ Skills for coding agents (Claude Code, Codex, Cursor and the other agents the `s
 
 | Skill | What it does |
 |---|---|
-| [`research-first-workflow`](skills/research-first-workflow/SKILL.md) | Interview the user first (`grilling` from mattpocock/skills) until the requirements are clear; branch per change; read the official docs of the versions in use and well-maintained open-source projects first; never hand-roll technical concerns (dates and time zones, money, input formats, crypto…): installed library feature, then platform API, then a maintained library; write an assessment before editing; Clean Code, Clean Architecture, DDD and SOLID inside the project's structure; user-facing strings in constants files; reusable functions instead of repeats; merge after review and passing tests. |
+| [`research-first-workflow`](skills/research-first-workflow/SKILL.md) | Interview the user first (`grilling` from mattpocock/skills) until the requirements are clear; branch per change; read the official docs of the versions in use and well-maintained open-source projects first; search outside before deciding whether a library or platform API already does the job, and never hand-roll technical concerns (dates and time zones, money, input formats, crypto…); look up agent skills for every library in use with `find-skills` and ask before using one, or ask what to do when none exists; write an assessment before editing; Clean Code, Clean Architecture, DDD and SOLID inside the project's structure; user-facing strings in constants files; reusable functions instead of repeats; merge after review and passing tests. |
 | [`research-first-review`](skills/research-first-review/SKILL.md) | Slash command `/research-first-review [git ref \| path \| all]`: reviews the current changes or existing code against `research-first-workflow`, the project's conventions and its business documents; lists each non-compliance as a bullet with the fix, and reports deviations backed by a written decision as intentional. |
 
 ## Install
@@ -13,10 +13,12 @@ Skills for coding agents (Claude Code, Codex, Cursor and the other agents the `s
 npx skills add https://github.com/letrucdev/agent-skills --skill research-first-workflow research-first-review
 # the interview step uses these two skills from mattpocock/skills
 npx skills add https://github.com/mattpocock/skills --skill grilling domain-modeling
+# looking up agent skills for the libraries in use
+npx skills add https://github.com/vercel-labs/skills --skill find-skills
 ```
 
 Claude Code users who already have the `mattpocock-skills` plugin (`claude plugin install
-mattpocock-skills@claude-plugins-official`) can skip the second command.
+mattpocock-skills@claude-plugins-official`) can skip the mattpocock command.
 
 Useful options of the [`skills` CLI](https://github.com/vercel-labs/skills):
 

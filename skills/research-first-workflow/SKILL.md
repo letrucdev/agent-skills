@@ -82,6 +82,18 @@ part decide, in this order:
    assessment.
 5. Only then: new code, as little as fully solves the problem.
 
+**Search before deciding, never from memory.** Whether an installed library feature, a platform API or a maintained
+library already does the job is found by searching outside the repository, not recalled. Search:
+
+- the documentation of the installed libraries at their versions;
+- the platform's documentation;
+- the package registry (npm, Maven Central, pub.dev, PyPI, …);
+- how well-maintained projects solve the same thing (step 2).
+
+Do this for every part and every technical concern below before choosing option 5. Record the searches and what they
+found in the assessment. New code is chosen only when the search found nothing that fits, and the assessment says
+what was searched.
+
 **Technical concerns never get hand-written code.** Besides the parts above, list the technical concerns the change
 touches:
 
@@ -94,7 +106,7 @@ touches:
 - crypto, hashing and random tokens;
 - HTTP retries, timeouts and rate limits.
 
-For each concern take the first of these that works:
+For each concern, search as above, then take the first of these that works:
 
 1. A feature of a library already installed, for example a validation library's ISO date-time and date
    validators.
@@ -106,6 +118,20 @@ For each concern take the first of these that works:
 A hand-written regex parser, offset arithmetic in milliseconds, manual zero-padding or formatting, or a home-made
 implementation of any of these concerns is a defect even when the tests pass. Name each concern, its choice and the
 documentation URL in the assessment.
+
+**Agent skills for the libraries in use.** Look for an agent skill for each library or framework the change uses,
+installed or newly chosen, unless a skill for it is already installed. Use the `find-skills` skill
+(`npx skills add https://github.com/vercel-labs/skills --skill find-skills`, then `npx skills find <library>`),
+and check each candidate's quality the way find-skills says: install count, source, stars.
+
+- **A skill is found**: show the user each candidate (name, source, installs, what it covers) and ask before
+  installing or using it. Install only what the user approves, and follow it within the project's rules.
+- **No skill is found**: ask the user what they want, with a recommended answer. Possible answers: create a project
+  skill for that library from its official documentation (with a skill-authoring skill such as `skill-creator` or
+  `writing-for-agents`), go on with the official documentation only, or switch to a comparable library that has a
+  skill.
+- **No one can answer**: install nothing. Go on with the official documentation, and record the candidates and the
+  open question in the assessment.
 
 ## 4. Assess before editing
 

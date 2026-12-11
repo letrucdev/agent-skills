@@ -14,6 +14,14 @@ Write this before the first edit. Keep each part to a few lines.
 |---|---|---|
 | <e.g. date-time parsing and time zone> | <e.g. zod `z.iso.datetime({ offset: true })` + Luxon `DateTime.setZone`> | <URL> |
 
+**Searches**
+<What was searched for each part and concern (docs, registry queries, projects) and what was found. Required before
+any hand-written code.>
+
+**Agent skills for the libraries**
+| Library | Skill found (source, installs) or none | User's decision (install / create a project skill / docs only / pending) |
+|---|---|---|
+
 **Options**
 1. <Option> — <how it works in one line>. Source: <URL>. Fits / breaks: <project rule it follows or breaks>.
 2. <Option> — … Source: <URL>. Fits / breaks: …
