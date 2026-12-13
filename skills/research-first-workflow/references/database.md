@@ -12,7 +12,8 @@ conventions file or decision log does not already answer, with a recommended ans
 schema already follows, if it follows one consistently), and record the answers in the project's conventions file.
 
 1. **Naming of tables and columns**: `snake_case` (`created_at`, `order_items`) or `PascalCase` (`CreatedAt`,
-   `OrderItems`). Always the user's decision; never pick one silently, and never mix the two in one schema.
+   `OrderItems`). Always the user's decision: name both options in the question, even when the existing schema
+   suggests one, never pick one silently, and never mix the two in one schema.
 2. **Storage of date-times**, when the change adds one: the database's native timestamp type in UTC (`timestamptz` in
    PostgreSQL, `DATETIME`/`TIMESTAMP` in MySQL; stored as a number internally) or a numeric Unix epoch (`BIGINT`
    milliseconds). Either way, never text (section 5).
