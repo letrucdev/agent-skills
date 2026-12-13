@@ -50,6 +50,11 @@ answers into steps 3 and 4. If `grilling` is not installed, ask the user to inst
 numbered questions, each with your recommended answer, until every decision is settled. When no one can answer, take
 your recommended answers and record each question and answer in the decision log.
 
+**Asking means stopping.** Asking the user means ending your turn with the questions and waiting for the answers,
+before any edit. "No one can answer", here and in the reference files, applies only when the user or the project's
+instructions say so (for example "I am not available, decide yourself"). A session that only looks non-interactive,
+such as a print-mode or scripted run, is not a reason to take the recommended answers: ask and stop.
+
 **Authentication and authorization are always the user's choice.** When the change touches authentication,
 authorization, sessions, tokens or access to protected data, read [references/security.md](references/security.md)
 and ask its section 1 questions in this interview: the authentication method (session, JWT, OAuth 2.0 / OIDC, a
