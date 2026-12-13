@@ -214,6 +214,9 @@ The usual first choice per language and framework, to check against its current 
 
 ### SQL migrations
 
+The schema rules themselves are in [database.md](database.md).
+
+
 - Column sizes and check constraints come from the same constants when the migration tool is code (Laravel, TypeORM,
   Prisma, Flyway Java migrations). In plain SQL migrations, name the constraint and mention the constant's name in a
   comment so a reviewer can match them.
