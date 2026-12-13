@@ -17,7 +17,7 @@ note in the report what could not be checked.
   with a deadlock or timeout. How to get there (locks, constraints, retries) comes from the database skill found in step 3.
 - **Access is checked on every path** when the change touches authentication or authorization: each protected
   route, handler and query goes through the library's check, and tests cover an allowed user, a denied user, an
-  anonymous request and another user's or tenant's resource (`security.md` section 4).
+  anonymous request and another user's or tenant's resource (`security.md` › "Rules the code keeps").
 - **Lint and format pass** with the project's own scripts and config on every changed file; `.editorconfig` and the
   tool configs are in the repository; no rule disabled without a one-line reason; a missing linter, formatter or
   `.editorconfig` was proposed to the user, not installed unasked, and the proposal is an open question in the report

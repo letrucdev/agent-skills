@@ -79,14 +79,16 @@ authorization or policy library the change uses, installed or newly chosen.
   `better-auth/skills` for Better Auth and `clerk/skills` for Clerk; take the one for the framework in use (such as
   `auth0-express` or `clerk-nextjs-patterns`) together with the general one.
 - A community skill (not from the vendor) gets a closer look before you propose it: its source repository, install
-  count, how recently it changed, and whether it matches the library version in use. Security advice from it never
-  overrides the library's official documentation.
+  count, how recently it changed, and whether it matches the library version in use. No skill, vendor or community,
+  overrides the library's official documentation (the workflow's step 2).
 - Show the user each candidate (name, source, installs, what it covers) and ask before installing it. Once approved,
   load it before designing the auth code and follow it within the project's rules and this file.
 - When no skill is found, or the user cannot be asked, follow [library-first.md](library-first.md) section 3:
   ask the user what to do, or go on with the official documentation and record the open question.
 
-Signs of a hand-written implementation, to replace with the library:
+### Signs of hand-written auth
+
+Replace each of these with the library:
 
 - a JWT split and base64-decoded to read claims without verifying it;
 - secrets or tokens compared with `==` instead of a constant-time comparison;

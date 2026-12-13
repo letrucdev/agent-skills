@@ -5,19 +5,21 @@ Apply every section during step 3. Each one ends with what to record in the asse
 ## 1. Search before deciding
 
 Whether an installed library feature, a platform API or a maintained library already does the job is found by
-searching outside the repository. Search, with the web search and page-fetch tools or a research subagent:
+searching outside the repository, in the trust order of the workflow's step 2 (official documentation, then
+tutorials and guides, then agent skills). Search, with the web search and page-fetch tools or a research subagent:
 
-- the documentation of the installed libraries at their versions;
-- the platform's documentation;
+- the official documentation of the installed libraries at their versions, opened directly;
+- the platform's official documentation;
 - the package registry (npm, Maven Central, Packagist, pub.dev, PyPI, …);
-- how well-maintained projects solve the same thing.
+- then how well-maintained projects solve the same thing.
 
 A registry query such as `npm view`, or reading the installed packages, shows versions; it is a complement to the web
 search, which shows how a problem is meant to be solved. Search for every part and every technical concern before
 choosing new code, and choose new code only when the search found nothing that fits. When the agent has no web
 access, say so and ask the user for the documents or URLs instead.
 
-**Record**: each search (query or URL) and what it found.
+**Record**: each search (query or URL), what it found, and whether each source is official documentation, a tutorial
+or guide, or an agent skill.
 
 ## 2. Technical concerns always go to a library
 
@@ -77,7 +79,8 @@ The lookup always runs, also when no one can answer questions; only installing w
 
 - **A skill is found**: show the user each candidate (name, source, installs, what it covers) and ask before installing
   or using it. Install only what the user approves. Load it before designing the part it covers, follow it within the
-  project's rules, and note which of its rules the change applies.
+  project's rules and the official documentation (a skill ranks below both, see the workflow's step 2), and note which
+  of its rules the change applies.
 - **No skill is found**: ask the user what they want, with a recommended answer. Possible answers: create a project
   skill for that library from its official documentation (with a skill-authoring skill such as `skill-creator` or
   `writing-for-agents`), go on with the official documentation only, or switch to a comparable library that has a

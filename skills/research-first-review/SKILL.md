@@ -53,12 +53,14 @@ still unclear, list it under "Questions for the user" and ask for the documents 
 Check every file in scope against every rule of the yardsticks, grouped as below. Each rule broken without a decision
 record is a must-fix whose fix names the constant, enum, helper, library, command or layer to use.
 
-- **Workflow** (steps 0, 1, 4, 6 and `verify-checklist.md`, every item): branch when required; callers of a changed
-  function updated; a test that fails without the change; the assessment and its step 3 records present; runtime
+- **Workflow** (steps 0, 1, 2, 4, 6 and `verify-checklist.md`, every item): branch when required; callers of a
+  changed function updated; sources read in the trust order of step 2 (official documentation before tutorials and
+  guides, then agent skills; a tutorial cited without the official page or a note on why is a must-fix); a test that
+  fails without the change; the assessment and its step 3 records present; runtime
   requirements, documented fallbacks, inputs, error precedence and concurrency checked; docs and decision log updated.
 - **Library first** (`library-first.md`, every section):
-  - Before reporting hand-written code as a library's job, search the docs of the installed libraries, the platform
-    docs and the registry yourself, and cite what you found.
+  - Before reporting hand-written code as a library's job, read the official docs of the installed libraries and the
+    platform, opened directly, and the registry yourself, and cite those pages (step 2's trust order).
   - Look for the signs of hand-written technical concerns the file lists, such as date or number regexes, arithmetic
     on milliseconds or offsets, manual padding and floats for money.
   - Files a library's CLI generates match its command's output.
@@ -88,13 +90,14 @@ record is a must-fix whose fix names the constant, enum, helper, library, comman
   - the code uses the recorded method and model, through a library that supports them, configured as its
     documentation shows; cite the documentation page;
   - each auth library, provider SDK and policy library in use has a recorded agent-skill lookup and decision
-    (`security.md` section 3); run `npx skills find <library>` yourself and name the vendor's skill when one exists
-    and was not considered; code in that area follows the installed skill's rules;
-  - search for the signs of hand-written auth the file lists: JWTs decoded without verification, `==` on secrets,
+    (`security.md` › "Agent skills for the chosen auth libraries"); run `npx skills find <library>` yourself and
+    name the vendor's skill when one exists and was not considered; code in that area follows the installed skill's
+    rules within the official documentation;
+  - search for the signs the file lists (`security.md` › "Signs of hand-written auth"): JWTs decoded without verification, `==` on secrets,
     fast hashes for passwords, non-cryptographic random tokens, inline role checks in controllers, hand-built OAuth
     redirects and cookie flags;
-  - deny by default (`security.md` section 4): list every protected route, handler and query in scope and confirm each goes through the
-    library's check for the specific resource and tenant, on the server;
+  - deny by default (`security.md` › "Rules the code keeps"): list every protected route, handler and query in
+    scope and confirm each goes through the library's check for the specific resource and tenant, on the server;
   - roles and permissions as enums or constants; no secrets in code, the repository or logs; 401 and 403 as the
     framework returns them; no account enumeration in messages;
   - tests for an allowed user, a denied user, an anonymous request and another user's or tenant's resource.
@@ -109,7 +112,8 @@ Then sort every non-compliance:
 - **Must fix**: no written record. A verbal intent, a guess or "it looks deliberate" does not count: the code must
   follow the skill and the project's rules, or the deviation must be recorded and approved by the user.
 
-Before reporting, open the code again and confirm each finding; drop any you cannot point to a line for. Do not check by
+Cite a rule by its file and the exact heading of the section that holds it, copied from the file, never by a section
+number from memory. Before reporting, open the code again and confirm each finding; drop any you cannot point to a line for. Do not check by
 hand what the project's linter, formatter or type checker enforces; report the failures they print instead.
 
 ## 4. Report
@@ -118,11 +122,12 @@ Use this shape, headings translated into the user's language, and one bullet per
 
 ```markdown
 ## Must fix: conventions
-- `path/to/file.ext:42`: <what is wrong>. Rule: <skill step or project doc + rule>. Fix: <the change that follows
+- `path/to/file.ext:42`: <what is wrong>. Rule: <file> › "<exact heading>" (or the skill
+  step) + the rule. Fix: <the change that follows
   the convention, naming the existing helper, constants file or layer to use>.
 
 ## Must fix: security
-- `path/to/file.ext:57`: <what is wrong>. Rule: `security.md` <section>. Fix: <the library feature to use,
+- `path/to/file.ext:57`: <what is wrong>. Rule: `security.md` › "<exact heading>". Fix: <the library feature to use,
   with its documentation URL>.
 
 ## Must fix: business
