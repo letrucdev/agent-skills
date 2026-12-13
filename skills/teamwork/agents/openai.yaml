@@ -1,0 +1,7 @@
+interface:
+  display_name: "Teamwork"
+  short_description: "Split a task across subagents working as a team"
+  default_prompt: "Use $teamwork to split this task across subagents: "
+
+policy:
+  allow_implicit_invocation: false
