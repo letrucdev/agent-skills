@@ -1,6 +1,6 @@
 ---
 name: research-first-review
-description: Review the current changes or existing code of a project against the research-first-workflow skill, the project's own conventions and its business documents, and list every non-compliance as a bullet to fix. Deviations backed by a written decision are reported as intentional; anything else must be brought into line. Run it only on request, with /research-first-review in Claude Code or $research-first-review in Codex.
+description: Review the current changes or existing code of a project against the research-first-workflow skill, the project's own conventions and its business documents, and list every non-compliance as a bullet to fix, including how authentication and authorization are implemented. Deviations backed by a written decision are reported as intentional; anything else must be brought into line. Run it only on request, with /research-first-review in Claude Code or $research-first-review in Codex.
 compatibility: Any Agent Skills client. Needs git and the research-first-workflow skill, and web search to cite sources. Meant to run only on request; agents/openai.yaml turns off implicit use in Codex, and disable-model-invocation does so in Claude Code.
 disable-model-invocation: true
 argument-hint: "[git ref | path | all]"
@@ -33,8 +33,9 @@ Clean Architecture), read its authoritative source and cite it. When the source 
 still unclear, list it under "Questions for the user" and ask for the documents the user follows.
 
 1. **Rules**: load the `research-first-workflow` skill (invoke it, or read its `SKILL.md` where the agent installs
-   skills, such as `.claude/skills/`, `.agents/skills/` or `.cursor/skills/`), then read its three rule files in that
-   folder: `references/library-first.md`, `references/clean-code.md` and `references/verify-checklist.md`. Its steps 0-6 and
+   skills, such as `.claude/skills/`, `.agents/skills/` or `.cursor/skills/`), then read its four rule files in that
+   folder: `references/library-first.md`, `references/clean-code.md`, `references/verify-checklist.md` and
+   `references/security.md`. Its steps 0-6 and
    every rule in those files are the checklist. If the skill is not installed, tell the user to install it
    (`npx skills add https://github.com/letrucdev/agent-skills --skill research-first-workflow`) and stop.
 2. **The project's own conventions**: `CLAUDE.md`, `AGENTS.md`, `.cursor/rules`, `.github/copilot-instructions.md`,
@@ -73,6 +74,20 @@ record is a must-fix whose fix names the constant, enum, helper, library, comman
   - layers or interfaces without a real boundary;
   - test-only code in production classes;
   - records, comments or commit messages not in English when the user did not ask for another language.
+- **Security** (`security.md`, every section), whenever code in scope authenticates users, issues or checks tokens,
+  or decides access:
+  - the authentication method and authorization model are recorded with the user's decision; a missing record is a
+    must-fix, and the question goes under "Questions for the user" with a recommended answer;
+  - the code uses the recorded method and model, through a library that supports them, configured as its
+    documentation shows; cite the documentation page;
+  - search for the signs of hand-written auth the file lists: JWTs decoded without verification, `==` on secrets,
+    fast hashes for passwords, non-cryptographic random tokens, inline role checks in controllers, hand-built OAuth
+    redirects and cookie flags;
+  - deny by default: list every protected route, handler and query in scope and confirm each goes through the
+    library's check for the specific resource and tenant, on the server;
+  - roles and permissions as enums or constants; no secrets in code, the repository or logs; 401 and 403 as the
+    framework returns them; no account enumeration in messages;
+  - tests for an allowed user, a denied user, an anonymous request and another user's or tenant's resource.
 - **Business**: every rule, state, limit, permission and message in the business sources is implemented correctly in
   scope; nothing in scope contradicts them; nothing is built that they do not ask for. Quote the document line for
   each finding.
@@ -96,6 +111,10 @@ Use this shape, headings translated into the user's language, and one bullet per
 - `path/to/file.ext:42`: <what is wrong>. Rule: <skill step or project doc + rule>. Fix: <the change that follows
   the convention, naming the existing helper, constants file or layer to use>.
 
+## Must fix: security
+- `path/to/file.ext:57`: <what is wrong>. Rule: `security.md` <section>. Fix: <the library feature to use,
+  with its documentation URL>.
+
 ## Must fix: business
 - `path/to/file.ext:88`: <behaviour> contradicts <doc path or URL>: "<quoted line>". Fix: <the correct behaviour>.
 
@@ -105,7 +124,7 @@ Use this shape, headings translated into the user's language, and one bullet per
 ## Questions for the user
 - <Only when two documents contradict each other or a business rule is ambiguous; give a recommended answer.>
 
-**Summary**: <n> must fix (conventions), <n> must fix (business), <n> intentional; worst issue: <one line>.
+**Summary**: <n> must fix (conventions), <n> must fix (security), <n> must fix (business), <n> intentional; worst issue: <one line>.
 ```
 
 Leave out an empty section. End by offering to fix the must-fix items; fixes then follow the

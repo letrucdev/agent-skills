@@ -31,6 +31,7 @@ tests:
 - internationalisation (plurals, number and date formats);
 - file and data formats (CSV, YAML, JSON Schema);
 - crypto, hashing and random tokens;
+- authentication and authorization (the method and model the user chose, see [security.md](security.md));
 - HTTP retries, timeouts and rate limits.
 
 For each concern, search as in section 1, then take the first of these that works:

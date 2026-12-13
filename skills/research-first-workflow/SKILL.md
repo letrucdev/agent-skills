@@ -1,7 +1,7 @@
 ---
 name: research-first-workflow
 compatibility: Any Agent Skills client (Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, ...). Needs git, npx for the skills CLI, and internet access for web search and page fetch. Uses the grilling and domain-modeling skills from mattpocock/skills and find-skills from vercel-labs/skills.
-description: A research-first way to build a feature, fix a bug or refactor in any codebase - interview the user first (unclear terms and principles searched, then confirmed with the user), work on a branch, research the official docs of the versions in use and how well-maintained projects solve the same problem, reuse libraries, framework tooling and agent skills instead of hand-written code, assess before editing, implement with Clean Code inside the project's structure (named constants and enums, comments only for the why), and merge only after review and passing tests. Use before any non-trivial change, and whenever a change touches a library or framework.
+description: A research-first way to build a feature, fix a bug or refactor in any codebase - interview the user first (unclear terms and principles searched, then confirmed with the user), work on a branch, research the official docs of the versions in use and how well-maintained projects solve the same problem, reuse libraries, framework tooling and agent skills instead of hand-written code, ask the user which authentication method and authorization model to use and implement them with a library that supports them, assess before editing, implement with Clean Code inside the project's structure (named constants and enums, comments only for the why), and merge only after review and passing tests. Use before any non-trivial change, and whenever a change touches a library or framework.
 ---
 
 # Research-first workflow
@@ -49,6 +49,12 @@ answers into steps 3 and 4. If `grilling` is not installed, ask the user to inst
 (`npx skills add https://github.com/mattpocock/skills --skill grilling`); meanwhile interview the same way: rounds of
 numbered questions, each with your recommended answer, until every decision is settled. When no one can answer, take
 your recommended answers and record each question and answer in the decision log.
+
+**Authentication and authorization are always the user's choice.** When the change touches authentication,
+authorization, sessions, tokens or access to protected data, read [references/security.md](references/security.md)
+and ask its section 1 questions in this interview: the authentication method (session, JWT, OAuth 2.0 / OIDC, a
+hosted provider such as Auth0, API keys, ...) and the authorization model (by role, by permission, by policy, by
+ownership, ...). Implement the answers with a library that supports them, never by hand (its sections 2 and 3).
 
 ## 0. Work on a branch
 
@@ -108,7 +114,8 @@ For each, take the first that works:
 It covers four things: searching before choosing new code, technical concerns that always go to a library, looking up
 agent skills with `find-skills` for every library in use and every deep technical area the change touches (database,
 security, performance, infrastructure, …), and each library's MCP server and CLI generators. Each
-section ends with what to record in the assessment.
+section ends with what to record in the assessment. When the change touches authentication or authorization, also
+apply [references/security.md](references/security.md).
 
 ## 4. Assess before editing
 
@@ -120,7 +127,8 @@ Write a short assessment in the reply, the plan or the decision log before touch
 - **Choice and why**: the smallest option that is correct, follows the library's documentation and keeps the
   project's structure.
 - **What changes**: files, callers, tests, docs and recorded decisions affected.
-- **Records from step 3**: searches, technical concerns, agent skills, library tooling.
+- **Records from step 3**: searches, technical concerns, agent skills, library tooling, and the authentication and
+  authorization choices when they apply.
 
 Copy outside code only when it already matches the project's style and layering; otherwise adapt the idea. When the
 documents, the design and the code disagree, ask the user with a recommended option.
