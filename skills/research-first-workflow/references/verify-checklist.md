@@ -20,7 +20,8 @@ note in the report what could not be checked.
   anonymous request and another user's or tenant's resource (`security.md` › "Rules the code keeps").
 - **Database changes hold** when the change touches a relational database (`database.md`): every query binds its
   values as parameters; one request's query log shows no N+1; `EXPLAIN` uses each new index, and no new index
-  duplicates another; column types and lengths match the documents; the generated migration SQL was reviewed.
+  duplicates another; column types and lengths match the documents; lists are paginated, sorted, searched and filtered in the query, with a maximum page size;
+  the generated migration SQL was reviewed.
 - **Lint and format pass** with the project's own scripts and config on every changed file; `.editorconfig` and the
   tool configs are in the repository; no rule disabled without a one-line reason; a missing linter, formatter or
   `.editorconfig` was proposed to the user, not installed unasked, and the proposal is an open question in the report

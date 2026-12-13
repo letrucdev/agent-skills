@@ -3,7 +3,7 @@
 Apply this file whenever a change touches a relational database: tables, columns, indexes, constraints, migrations,
 seed data, or queries (raw SQL, a query builder or an ORM). Section 1 belongs to the interview; the others belong to
 steps 3 to 6. The depth of the database in use (its types, locking, query planner, extensions) comes from its agent
-skills, section 7.
+skills, section 8.
 
 ## 1. Ask the user first
 
@@ -81,7 +81,31 @@ time uses the native `DATE` type.
   Foreign key indexes follow the database: MySQL InnoDB creates them, PostgreSQL does not, so add one in PostgreSQL
   where the key is joined on or its parent rows are deleted.
 
-## 7. Agent skills and review for every database change
+## 7. Pagination, sorting, search and filtering run in the database
+
+A list that can grow is paginated, sorted, searched and filtered by the backend, in the database query, and the API
+returns one page.
+
+- **Pagination**: `LIMIT` with `OFFSET`, or keyset (cursor) pagination (`WHERE (created_at, id) < ($1, $2) ORDER BY
+  created_at DESC, id DESC LIMIT $3`) for large tables, deep pages or infinite scroll, through the ORM's own API
+  where it has one. The page size has a default and a maximum, both named constants, and the response says how to
+  get the next page (a total count, or the next cursor).
+- **Sorting**: `ORDER BY` in the query, on columns from an allowlist (section 6), ending with a unique column (such as
+  `id`) so pages are stable.
+- **Search and filtering**: `WHERE` conditions with bound parameters; for text search, the database's own feature
+  (PostgreSQL full-text search or `pg_trgm`, MySQL `FULLTEXT`) or a search engine the project already uses, rather
+  than `LIKE '%term%'` on a large table.
+- **Indexes** back the filter and sort columns of these queries (section 6), confirmed with `EXPLAIN`.
+
+Signs of doing it in the wrong place: fetching every row and then calling `slice`, `filter`, `sort` or `find` on the
+result in the backend; an endpoint that returns the whole table for the frontend to page, sort or search; a frontend
+table component paginating or filtering data it received in full.
+
+Doing any of these outside the database (in backend memory or in the frontend) needs the user's approval and a
+written reason, for example a list that is fixed and small by design (a dozen countries or settings). Ask the user,
+and record the reason in the decision log.
+
+## 8. Agent skills and review for every database change
 
 - Look up the agent skills of the database and of the ORM or migration tool in use, as
   [library-first.md](library-first.md) section 3 says, and prefer the vendor's: for example
@@ -94,5 +118,6 @@ time uses the native `DATE` type.
   user before a migration that drops or rewrites data.
 
 **Record**: the naming and date-time answers, the normal form of the new tables and every denormalization with its
-reason, defaults set in code with the user's approval and reason, the indexes added with the query each serves, and
-the database skills found and the user's decisions.
+reason, defaults set in code with the user's approval and reason, the indexes added with the query each serves, any
+pagination, sorting, search or filtering done outside the database with the user's approval and reason, and the
+database skills found and the user's decisions.

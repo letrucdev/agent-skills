@@ -114,6 +114,9 @@ record is a must-fix whose fix names the constant, enum, helper, library, comman
   - oversized or wrong types (`VARCHAR(255)` by habit, float for money, text for date-times without a recorded
     reason); local-language text in compared columns instead of English enum codes;
   - defaults every row needs that are set only in code without a recorded approval and reason;
+  - pagination, sorting, search and filtering done outside the database without a recorded approval and reason:
+    search for rows fetched in full and then sliced, filtered, sorted or searched in backend code, endpoints that
+    return a whole table, frontend components that page or filter full lists, and page sizes without a maximum;
   - the database's agent-skill lookup recorded (`database.md` › "Agent skills and review for every database change").
 - **Business**: every rule, state, limit, permission and message in the business sources is implemented correctly in
   scope; nothing in scope contradicts them; nothing is built that they do not ask for. Quote the document line for

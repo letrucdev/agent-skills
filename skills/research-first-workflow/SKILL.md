@@ -66,7 +66,7 @@ those libraries (its sections 2 to 4).
 migrations or SQL queries, ask its section 1 questions in this interview (`snake_case` or `PascalCase` names, how
 date-times are stored) unless the project's conventions already answer them, and apply the rest of the file: 3NF
 unless a denormalization is recorded with its reason, no SQL injection, no N+1 queries, no redundant indexes or
-oversized columns, English codes in compared columns, defaults in the database, and a review of every database change.
+oversized columns, pagination, sorting, search and filtering in the backend and the database, English codes in compared columns, defaults in the database, and a review of every database change.
 
 ## 0. Work on a branch
 

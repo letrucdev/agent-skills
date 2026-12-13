@@ -37,6 +37,7 @@ remove); anything hand-written because the library has no tool for it.>
 - New tables and their normal form; denormalizations with reason: <...>
 - Defaults: <in the schema, or in code with the user's approval and reason>
 - Indexes added and the query each serves: <...>
+- Pagination, sorting, search and filtering: <in the query; or outside the database with the user's approval and reason>
 - Database skills found and the user's decisions: <...>
 
 **Options**
