@@ -17,10 +17,11 @@ note in the report what could not be checked.
   with a deadlock or timeout. How to get there (locks, constraints, retries) comes from the database skill found in step 3.
 - **Access is checked on every path** when the change touches authentication or authorization: each protected
   route, handler and query goes through the library's check, and tests cover an allowed user, a denied user, an
-  anonymous request and another user's or tenant's resource (`security.md` section 3).
+  anonymous request and another user's or tenant's resource (`security.md` section 4).
 - **Lint and format pass** with the project's own scripts and config on every changed file; `.editorconfig` and the
-  tool configs are in the repository; no rule disabled without a one-line reason; a missing linter or formatter was
-  proposed to the user, not installed unasked.
+  tool configs are in the repository; no rule disabled without a one-line reason; a missing linter, formatter or
+  `.editorconfig` was proposed to the user, not installed unasked, and the proposal is an open question in the report
+  and the decision log when the user could not be asked.
 - **Every line is live**: no dead code, unused constants, sample code or dependencies left by a generator, and no build
   outputs, caches or tool folders committed.
 - **Comments and records**: comments explain only the why; documents, records, comments and commit messages are in

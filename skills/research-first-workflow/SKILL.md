@@ -54,7 +54,8 @@ your recommended answers and record each question and answer in the decision log
 authorization, sessions, tokens or access to protected data, read [references/security.md](references/security.md)
 and ask its section 1 questions in this interview: the authentication method (session, JWT, OAuth 2.0 / OIDC, a
 hosted provider such as Auth0, API keys, ...) and the authorization model (by role, by permission, by policy, by
-ownership, ...). Implement the answers with a library that supports them, never by hand (its sections 2 and 3).
+ownership, ...). Implement the answers with a library that supports them, never by hand, and look up and use the agent skills of
+those libraries (its sections 2 to 4).
 
 ## 0. Work on a branch
 

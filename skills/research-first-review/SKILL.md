@@ -73,7 +73,10 @@ record is a must-fix whose fix names the constant, enum, helper, library, comman
   - near-copies of the same logic;
   - layers or interfaces without a real boundary;
   - test-only code in production classes;
-  - the project's linter and formatter: run them on the files in scope and report what fails; a missing linter,
+  - the project's linter and formatter: run them on the files in scope with the project's scripts and report what
+    fails. When their dependencies are not installed, ask the user before running the project's install command
+    (`npm ci`, `composer install`, ...); if the user declines or cannot be asked, say in the report that lint was
+    not run and give the command, and judge the config by reading it; a missing linter,
     formatter or `.editorconfig` for a language in use (fix: the language's or framework's standard tool, installed
     after the user confirms); rules disabled file-wide or without a reason; editor-only style settings that the
     repository's config does not share;
@@ -84,10 +87,13 @@ record is a must-fix whose fix names the constant, enum, helper, library, comman
     must-fix, and the question goes under "Questions for the user" with a recommended answer;
   - the code uses the recorded method and model, through a library that supports them, configured as its
     documentation shows; cite the documentation page;
+  - each auth library, provider SDK and policy library in use has a recorded agent-skill lookup and decision
+    (`security.md` section 3); run `npx skills find <library>` yourself and name the vendor's skill when one exists
+    and was not considered; code in that area follows the installed skill's rules;
   - search for the signs of hand-written auth the file lists: JWTs decoded without verification, `==` on secrets,
     fast hashes for passwords, non-cryptographic random tokens, inline role checks in controllers, hand-built OAuth
     redirects and cookie flags;
-  - deny by default: list every protected route, handler and query in scope and confirm each goes through the
+  - deny by default (`security.md` section 4): list every protected route, handler and query in scope and confirm each goes through the
     library's check for the specific resource and tenant, on the server;
   - roles and permissions as enums or constants; no secrets in code, the repository or logs; 401 and 403 as the
     framework returns them; no account enumeration in messages;

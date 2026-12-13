@@ -132,8 +132,11 @@ Code is finished only when the project's linter and formatter pass on it.
 - **A rule is disabled only for one line, with the reason** (`// eslint-disable-next-line <rule> -- <why>`,
   `@SuppressWarnings`, `# noqa: <code>`), never for a whole file or project without the user's approval.
 - **When the project has no linter, formatter or `.editorconfig`** for the language in use, install nothing yet.
-  Propose the tool the language or framework ships or officially recommends, with its documentation URL at the
-  version in use, and wait for the user to confirm. Install it with the framework's own command where one exists
+  Propose the full set at once: the linter and the formatter the language or framework ships or officially
+  recommends, each with its documentation URL at the version in use, an `.editorconfig`, and how editors pick them up.
+  Put it to the user as a question with a recommended answer, and wait for the confirmation. When the user cannot be
+  asked, still install nothing: put the same proposal under the open questions of the report and as a pending entry
+  in the decision log. Install it with the framework's own command where one exists
   ([library-first.md](library-first.md) section 4). Formatting the existing code base with a newly added tool is its
   own commit, made only when the user agrees, and listed in `.git-blame-ignore-revs`.
 

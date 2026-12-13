@@ -1,7 +1,7 @@
 # Security: authentication and authorization
 
 Apply this file whenever a change touches authentication, authorization, sessions, tokens, API keys, user accounts,
-passwords, or access to protected data. Section 1 belongs to the interview; sections 2 and 3 belong to steps 3 to 6.
+passwords, or access to protected data. Section 1 belongs to the interview; sections 2 to 4 belong to steps 3 to 6.
 The depth of security (OWASP risks, threat models, a framework's security internals) still comes from the agent skills
 looked up in [library-first.md](library-first.md) section 3, for example `npx skills find owasp`,
 `npx skills find spring-security` or `npx skills find auth0`.
@@ -12,7 +12,8 @@ First look up what the project already uses: installed auth libraries, their con
 choice is the default; changing it is the user's decision.
 
 Then ask the user, in the interview, every question below that the project's documents and decision log do not
-already answer. Give a recommended answer for each, based on the stack in use, with its source URL.
+already answer. Give a recommended answer for each, based on the stack in use, with its source URL. A library or
+provider whose vendor publishes an agent skill (section 3) counts in its favour; say so in the recommendation.
 
 1. **Authentication method** (one or more):
    - server-side session with a cookie;
@@ -65,6 +66,26 @@ Ask before adding a library that is not installed. If the installed library does
 model, say so and propose one that does, instead of filling the gap by hand. Write only the glue its documentation
 shows: configuration, mapping claims to roles or permissions, policy definitions.
 
+## 3. Agent skills for the chosen auth libraries
+
+Once the method, model and libraries are chosen, look up an agent skill for each of them, following the steps of
+[library-first.md](library-first.md) section 3: every authentication library, identity provider SDK and
+authorization or policy library the change uses, installed or newly chosen.
+
+- Search by the library and by the library with the framework, for example `npx skills find auth0` and
+  `npx skills find auth0 express`, `npx skills find better-auth`, `npx skills find clerk`,
+  `npx skills find spring-security`, `npx skills find keycloak`, `npx skills find casl`.
+- Prefer the skill the library's own vendor publishes, for example `auth0/agent-skills` for Auth0,
+  `better-auth/skills` for Better Auth and `clerk/skills` for Clerk; take the one for the framework in use (such as
+  `auth0-express` or `clerk-nextjs-patterns`) together with the general one.
+- A community skill (not from the vendor) gets a closer look before you propose it: its source repository, install
+  count, how recently it changed, and whether it matches the library version in use. Security advice from it never
+  overrides the library's official documentation.
+- Show the user each candidate (name, source, installs, what it covers) and ask before installing it. Once approved,
+  load it before designing the auth code and follow it within the project's rules and this file.
+- When no skill is found, or the user cannot be asked, follow [library-first.md](library-first.md) section 3:
+  ask the user what to do, or go on with the official documentation and record the open question.
+
 Signs of a hand-written implementation, to replace with the library:
 
 - a JWT split and base64-decoded to read claims without verifying it;
@@ -75,7 +96,7 @@ Signs of a hand-written implementation, to replace with the library:
   guard, policy, middleware or annotation;
 - hand-built OAuth redirects and callbacks, hand-set cookie flags.
 
-## 3. Rules the code keeps
+## 4. Rules the code keeps
 
 - Deny by default: every protected route, handler and data query goes through the library's check, on the server,
   for the specific resource (ownership, tenant), not only in the UI.
@@ -88,4 +109,5 @@ Signs of a hand-written implementation, to replace with the library:
   tenant's resource.
 
 **Record**: the chosen method and model with the user's answers, and for each piece the library, its version and the
-documentation URL, plus any glue written by hand and why.
+documentation URL, the agent skill found for it (or none) and the user's decision, plus any glue written by hand
+and why.

@@ -27,10 +27,10 @@ remove); anything hand-written because the library has no tool for it.>
 |---|---|---|
 
 **Authentication and authorization** (only when the change touches them, see `security.md`)
-| Piece | User's choice | Library@version | Source |
-|---|---|---|---|
-| <e.g. authentication> | <e.g. OIDC login with Auth0> | <e.g. spring-boot-starter-oauth2-client@3.4.1> | <URL> |
-| <e.g. authorization> | <e.g. permission-based, roles group permissions> | <e.g. Spring Security `@PreAuthorize`> | <URL> |
+| Piece | User's choice | Library@version | Agent skill (source, installs) and decision | Source |
+|---|---|---|---|---|
+| <e.g. authentication> | <e.g. login with Auth0> | <e.g. express-openid-connect@2.17.1> | <e.g. auth0/agent-skills@auth0-express, approved> | <URL> |
+| <e.g. authorization> | <e.g. permission-based, roles group permissions> | <e.g. @casl/ability@6.7.3> | <e.g. none found; docs only> | <URL> |
 
 **Options**
 1. <Option> — <how it works in one line>. Source: <URL>. Fits / breaks: <project rule it follows or breaks>.
