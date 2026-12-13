@@ -114,6 +114,45 @@ from a service, repository, controller, entity or UI widget.
 - For a cross-cutting concern prefer the framework's declarative tool (an annotation, middleware, decorator,
   interceptor) or a small custom one.
 
+## Lint and format
+
+Code is finished only when the project's linter and formatter pass on it.
+
+- **Run them after writing code**, on the changed files, through the project's own scripts and config (`npm run lint`,
+  `npm run format`, `composer lint`, `./gradlew spotlessApply`, `dart format .`, ...). Fix every finding and run them
+  again until they pass. Do not pass rules on the command line or reformat files the change does not touch.
+- **One standard for every editor and IDE.** The rules live in the repository, not in someone's editor settings:
+  `.editorconfig` for indentation, charset, line endings and final newline, plus the config files of the linter and
+  formatter. VS Code, IntelliJ IDEA and other JetBrains IDEs, Vim and CI then produce the same result when each runs
+  the project's tool (for example the editor's ESLint and Prettier integrations set to use the project's config).
+  Sharing editor settings in the repository (`.vscode/settings.json` and `extensions.json`, `.idea/codeStyles`) is a
+  proposal to the user unless the project already commits them.
+- **Linter and formatter do not fight.** When both handle style, follow the formatter's documented setup, for example
+  `eslint-config-prettier` to turn off ESLint's formatting rules when Prettier formats.
+- **A rule is disabled only for one line, with the reason** (`// eslint-disable-next-line <rule> -- <why>`,
+  `@SuppressWarnings`, `# noqa: <code>`), never for a whole file or project without the user's approval.
+- **When the project has no linter, formatter or `.editorconfig`** for the language in use, install nothing yet.
+  Propose the tool the language or framework ships or officially recommends, with its documentation URL at the
+  version in use, and wait for the user to confirm. Install it with the framework's own command where one exists
+  ([library-first.md](library-first.md) section 4). Formatting the existing code base with a newly added tool is its
+  own commit, made only when the user agrees, and listed in `.git-blame-ignore-revs`.
+
+The usual first choice per language and framework, to check against its current documentation:
+
+| Language / framework | Linter | Formatter |
+|---|---|---|
+| Go | `go vet`, golangci-lint | `gofmt` (ships with Go) |
+| Rust | Clippy | rustfmt (both are rustup components) |
+| Dart / Flutter | `dart analyze` / `flutter analyze` with `flutter_lints` or `lints` | `dart format` |
+| TypeScript / JavaScript | ESLint with the framework's config (`typescript-eslint`, `eslint-config-next`, `angular-eslint`, `eslint-plugin-vue`), or Biome where the project uses it | Prettier, or Biome |
+| Python | Ruff | Ruff formatter |
+| Java | Checkstyle, Error Prone or PMD | Spotless with google-java-format or palantir-java-format |
+| Kotlin | ktlint or detekt | ktlint, following the Kotlin coding conventions |
+| PHP / Laravel | PHPStan or Larastan | Laravel Pint (ships with new Laravel apps), PHP-CS-Fixer for PER Coding Style |
+| C# / .NET | .NET analyzers configured in `.editorconfig` | `dotnet format` |
+| Swift | SwiftLint | swift-format (ships with the Swift 6 toolchain) |
+| Ruby / Rails | RuboCop with `rubocop-rails-omakase` (in new Rails apps since 7.2) | RuboCop |
+
 ## By language
 
 ### Java / Kotlin (Spring and others)

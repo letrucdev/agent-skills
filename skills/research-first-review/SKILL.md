@@ -73,6 +73,10 @@ record is a must-fix whose fix names the constant, enum, helper, library, comman
   - near-copies of the same logic;
   - layers or interfaces without a real boundary;
   - test-only code in production classes;
+  - the project's linter and formatter: run them on the files in scope and report what fails; a missing linter,
+    formatter or `.editorconfig` for a language in use (fix: the language's or framework's standard tool, installed
+    after the user confirms); rules disabled file-wide or without a reason; editor-only style settings that the
+    repository's config does not share;
   - records, comments or commit messages not in English when the user did not ask for another language.
 - **Security** (`security.md`, every section), whenever code in scope authenticates users, issues or checks tokens,
   or decides access:
@@ -99,8 +103,8 @@ Then sort every non-compliance:
 - **Must fix**: no written record. A verbal intent, a guess or "it looks deliberate" does not count: the code must
   follow the skill and the project's rules, or the deviation must be recorded and approved by the user.
 
-Before reporting, open the code again and confirm each finding; drop any you cannot point to a line for. Skip what
-the project's tooling already enforces.
+Before reporting, open the code again and confirm each finding; drop any you cannot point to a line for. Do not check by
+hand what the project's linter, formatter or type checker enforces; report the failures they print instead.
 
 ## 4. Report
 

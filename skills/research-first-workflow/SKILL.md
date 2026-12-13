@@ -1,7 +1,7 @@
 ---
 name: research-first-workflow
 compatibility: Any Agent Skills client (Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, ...). Needs git, npx for the skills CLI, and internet access for web search and page fetch. Uses the grilling and domain-modeling skills from mattpocock/skills and find-skills from vercel-labs/skills.
-description: A research-first way to build a feature, fix a bug or refactor in any codebase - interview the user first (unclear terms and principles searched, then confirmed with the user), work on a branch, research the official docs of the versions in use and how well-maintained projects solve the same problem, reuse libraries, framework tooling and agent skills instead of hand-written code, ask the user which authentication method and authorization model to use and implement them with a library that supports them, assess before editing, implement with Clean Code inside the project's structure (named constants and enums, comments only for the why), and merge only after review and passing tests. Use before any non-trivial change, and whenever a change touches a library or framework.
+description: A research-first way to build a feature, fix a bug or refactor in any codebase - interview the user first (unclear terms and principles searched, then confirmed with the user), work on a branch, research the official docs of the versions in use and how well-maintained projects solve the same problem, reuse libraries, framework tooling and agent skills instead of hand-written code, ask the user which authentication method and authorization model to use and implement them with a library that supports them, assess before editing, implement with Clean Code inside the project's structure (named constants and enums, comments only for the why, the project's linter and formatter passing), and merge only after review and passing tests. Use before any non-trivial change, and whenever a change touches a library or framework.
 ---
 
 # Research-first workflow
@@ -144,12 +144,16 @@ it.** In short:
 - named constants and enums for every value with a meaning (no magic numbers or magic strings);
 - comments only for the why, one short line;
 - user-facing texts in constants files, in the language of the business documents;
-- repeated logic merged into one function in the layer that owns it.
+- repeated logic merged into one function in the layer that owns it;
+- the project's linter and formatter run and passing, with one config for every editor and IDE; when the project has
+  none, ask the user before installing the language's or framework's standard tool.
 
 ## 6. Verify, record and merge
 
 - Add one focused test that fails without the change: a race gets a deterministic test with concurrent transactions
   or threads, a rule gets an edge-case test. Prove it by running it once against the old code when the fix is subtle.
+- Run the project's linter and formatter on the changed files and fix what they report (`clean-code.md`, "Lint and
+  format").
 - Run the tests of what changed first. Run whole suites when the project's rules allow it or the user asks.
 - **Go through [references/verify-checklist.md](references/verify-checklist.md)** for what the tests do not show.
 - Update what the change makes stale: conventions docs, feature docs, the decision log (a new entry for an approved
