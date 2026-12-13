@@ -129,8 +129,8 @@ Then sort every non-compliance:
 - **Must fix**: no written record. A verbal intent, a guess or "it looks deliberate" does not count: the code must
   follow the skill and the project's rules, or the deviation must be recorded and approved by the user.
 
-Cite a rule by its file and the exact heading of the section that holds it, copied from the file, never by a section
-number from memory. Before reporting, open the code again and confirm each finding; drop any you cannot point to a line for. Do not check by
+Cite a rule by its file and the exact heading of the section that holds it, copied in full from the file every time it
+is cited (never shortened, never a section number from memory). Before reporting, open the code again and confirm each finding; drop any you cannot point to a line for. Do not check by
 hand what the project's linter, formatter or type checker enforces; report the failures they print instead.
 
 ## 4. Report
