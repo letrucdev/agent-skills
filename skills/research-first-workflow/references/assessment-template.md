@@ -32,6 +32,13 @@ remove); anything hand-written because the library has no tool for it.>
 | <e.g. authentication> | <e.g. login with Auth0> | <e.g. express-openid-connect@2.17.1> | <e.g. auth0/agent-skills@auth0-express, approved> | <URL> |
 | <e.g. authorization> | <e.g. permission-based, roles group permissions> | <e.g. @casl/ability@6.7.3> | <e.g. none found; docs only> | <URL> |
 
+**Database** (only when the change touches a relational database, see `database.md`)
+- Naming and date-time storage: <user's answers or the recorded convention>
+- New tables and their normal form; denormalizations with reason: <...>
+- Defaults: <in the schema, or in code with the user's approval and reason>
+- Indexes added and the query each serves: <...>
+- Database skills found and the user's decisions: <...>
+
 **Options**
 1. <Option> — <how it works in one line>. Source: <URL>. Fits / breaks: <project rule it follows or breaks>.
 2. <Option> — … Source: <URL>. Fits / breaks: …

@@ -1,7 +1,7 @@
 ---
 name: research-first-workflow
 compatibility: Any Agent Skills client (Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, ...). Needs git, npx for the skills CLI, and internet access for web search and page fetch. Uses the grilling and domain-modeling skills from mattpocock/skills and find-skills from vercel-labs/skills.
-description: A research-first way to build a feature, fix a bug or refactor in any codebase - interview the user first (unclear terms and principles searched, then confirmed with the user), work on a branch, research the official docs of the versions in use and how well-maintained projects solve the same problem, reuse libraries, framework tooling and agent skills instead of hand-written code, ask the user which authentication method and authorization model to use and implement them with a library that supports them, assess before editing, implement with Clean Code inside the project's structure (named constants and enums, comments only for the why, the project's linter and formatter passing), and merge only after review and passing tests. Use before any non-trivial change, and whenever a change touches a library or framework.
+description: A research-first way to build a feature, fix a bug or refactor in any codebase - interview the user first (unclear terms and principles searched, then confirmed with the user), work on a branch, research the official docs of the versions in use and how well-maintained projects solve the same problem, reuse libraries, framework tooling and agent skills instead of hand-written code, ask the user which authentication method and authorization model to use and implement them with a library that supports them, keep relational schemas in 3NF and queries free of injection and N+1, assess before editing, implement with Clean Code inside the project's structure (named constants and enums, comments only for the why, the project's linter and formatter passing), and merge only after review and passing tests. Use before any non-trivial change, and whenever a change touches a library or framework.
 ---
 
 # Research-first workflow
@@ -56,6 +56,12 @@ and ask its section 1 questions in this interview: the authentication method (se
 hosted provider such as Auth0, API keys, ...) and the authorization model (by role, by permission, by policy, by
 ownership, ...). Implement the answers with a library that supports them, never by hand, and look up and use the agent skills of
 those libraries (its sections 2 to 4).
+
+**Relational databases follow [references/database.md](references/database.md).** When the change touches tables,
+migrations or SQL queries, ask its section 1 questions in this interview (`snake_case` or `PascalCase` names, how
+date-times are stored) unless the project's conventions already answer them, and apply the rest of the file: 3NF
+unless a denormalization is recorded with its reason, no SQL injection, no N+1 queries, no redundant indexes or
+oversized columns, English codes in compared columns, defaults in the database, and a review of every database change.
 
 ## 0. Work on a branch
 
@@ -131,7 +137,8 @@ It covers four things: searching before choosing new code, technical concerns th
 agent skills with `find-skills` for every library in use and every deep technical area the change touches (database,
 security, performance, infrastructure, …), and each library's MCP server and CLI generators. Each
 section ends with what to record in the assessment. When the change touches authentication or authorization, also
-apply [references/security.md](references/security.md).
+apply [references/security.md](references/security.md); when it touches a relational database, also apply
+[references/database.md](references/database.md).
 
 ## 4. Assess before editing
 
@@ -144,7 +151,7 @@ Write a short assessment in the reply, the plan or the decision log before touch
   project's structure.
 - **What changes**: files, callers, tests, docs and recorded decisions affected.
 - **Records from step 3**: searches, technical concerns, agent skills, library tooling, and the authentication and
-  authorization choices when they apply.
+  authorization choices and the database decisions when they apply.
 
 Copy outside code only when it already matches the project's style and layering; otherwise adapt the idea. When the
 documents, the design and the code disagree, ask the user with a recommended option.
@@ -176,7 +183,8 @@ it.** In short:
   behaviour change), generated documents and their sources.
 - In the report, list the sources used (URLs) grouped by the trust order of step 2, official documentation first, the option chosen and why, what was tested, and what could not be
   verified.
-- Then review the branch (with a fresh reviewer when the change is large, for example the `research-first-review` skill), fix
-  what the review finds, run the related tests again and ask the user before merging (step 0).
+- Then review the branch (with a fresh reviewer when the change is large, for example the `research-first-review`
+  skill; always, against `database.md`, when it changes a database schema or queries), fix what the review finds,
+  run the related tests again and ask the user before merging (step 0).
 
 Worked examples: [references/examples.md](references/examples.md).
