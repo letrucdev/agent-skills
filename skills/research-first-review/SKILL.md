@@ -101,6 +101,14 @@ record is a must-fix whose fix names the constant, enum, helper, library, comman
   - roles and permissions as enums or constants; no secrets in code, the repository or logs; 401 and 403 as the
     framework returns them; no account enumeration in messages;
   - tests for an allowed user, a denied user, an anonymous request and another user's or tenant's resource.
+  - a compliance requirement (PCI DSS, ISO/IEC 27001, an OWASP ASVS level) is recorded with the user's answer, or
+    goes under "Questions for the user"; each security finding names its standard (`security.md` › "Standards to cite,
+    always at their latest version");
+  - every standard the code, its configuration or the records follow is the latest published version: check its source
+    yourself (for an RFC, its "Obsoleted by" and "Updated by" lines); an older version is a must-fix unless it meets
+    every condition of `security.md` › "Standards to cite, always at their latest version" (a valid reason, not
+    dangerous, limited to where it is needed, approved by the user with the approver named); report one that meets
+    them as intentional, and name any condition it misses;
 - **Database** (`database.md`, every section), whenever code in scope defines tables, migrations or SQL queries:
   - naming (`snake_case` or `PascalCase`) and date-time storage recorded with the user's decision and followed
     consistently; a missing decision goes under "Questions for the user";
@@ -144,8 +152,8 @@ Use this shape, headings translated into the user's language, and one bullet per
   the convention, naming the existing helper, constants file or layer to use>.
 
 ## Must fix: security
-- `path/to/file.ext:57`: <what is wrong>. Rule: `security.md` › "<exact heading>". Fix: <the library feature to use,
-  with its documentation URL>.
+- `path/to/file.ext:57`: <what is wrong>. Rule: `security.md` › "<exact heading>". Standard: <the standard behind
+  the rule, at its latest version, with its URL>. Fix: <the library feature to use, with its documentation URL>.
 
 ## Must fix: database
 - `path/to/migration.sql:12`: <what is wrong>. Rule: `database.md` › "<exact heading>". Fix: <the type,
