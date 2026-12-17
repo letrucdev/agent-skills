@@ -8,6 +8,10 @@ description: Interview the user until every part of a request is settled before 
 Interview the user relentlessly until you both hold one understanding of the request. Work on the request starts only
 after the user confirms the decision list (step 5); until then every turn ends with questions.
 
+**Languages.** Brief subagents in English. Write everything the user reads (questions,
+options, red flags, the decision list) in the language of the user's latest message, whatever that language is, and
+switch when the user switches.
+
 ## 1. Unpack the request
 
 Read the request and what it touches (code, documents, earlier messages), then split it into:

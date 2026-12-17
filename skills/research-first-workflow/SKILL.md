@@ -14,8 +14,9 @@ agent skills found and installed in step 3 and followed inside this workflow. Su
 migrations, indexes, locking and concurrency), security, performance, infrastructure and deployment, accessibility,
 and a framework's internals.
 
-**Languages.** Answer the user in the language the user writes in. Write in English everything else the user did not
-ask to have in another language: messages to other agents and subagents; documents and records (the assessment,
+**Languages.** Answer and ask the user in the language of the user's latest message, whatever that language is, and
+switch when the user switches. Write in English everything else the user did not ask to have
+in another language: messages to other agents and subagents; documents and records (the assessment,
 decision logs, conventions, READMEs, ADRs, code comments, commit messages, PR descriptions); examples. User-facing
 texts of the product follow the language of its business documents.
 
