@@ -61,7 +61,7 @@ change.
 
 | Source | Licence (checked 2026-12) | Notes |
 |---|---|---|
-| Open Peeps, https://www.openpeeps.com/ | CC0 1.0 | Hand-drawn, mix-and-match people; SVG and PNG; meant to be recoloured |
+| Open Peeps, https://www.openpeeps.com/ | CC0 1.0 | Hand-drawn, mix-and-match people; meant to be recoloured. The full pack downloads through Gumroad, which a script cannot use; the site's "Grab and go" section links each figure as an SVG. The files are black line art over white fills in a fixed layer order, so recolour the fills and lines in the SVG |
 | Humaaans, https://www.humaaans.com/ | CC0 | Flat full-body people |
 | Open Doodles, https://www.opendoodles.com/ | CC0 | Sketchy people and scenes; SVG and PNG |
 | DiceBear, https://www.dicebear.com/licenses/ | MIT code; each style its own licence | Avatars generated as SVG with the npm library and saved; Notionists, Lorelei and Open Peeps styles are CC0; Personas, Micah, Adventurer and Big Smile are CC BY 4.0 (credit needed) |

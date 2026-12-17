@@ -55,6 +55,8 @@ node $S index.html dark.png --dark --scroll
 node $S index.html reduced.png --reduced-motion
 node $S index.html phone.png --width 390 --height 844 --scroll
 node $S index.html demo.png --click '#play-demo' --wait 600   # a frame mid-animation
+node $S index.html wrong.png --click '#answer-2' --click '#check' --wait 400   # clicks run in order
+node $S http://localhost:3000/app dark.png --storage theme=dark  # a saved theme or state, set before load
 ```
 
 Without `--scroll`, content revealed on scroll stays hidden below the first screen: use it for every full-page

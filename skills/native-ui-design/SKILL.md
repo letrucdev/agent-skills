@@ -168,7 +168,8 @@ lookup when it is chosen.
   after asking the user, since npx downloads it. Fix each finding, or record in the report why it is a false
   positive or does not apply to the chosen style; do not rewrite correct code only to silence it. The detector reads
   the source statically: it misses logical properties such as `padding-block` (a `cramped-padding` finding there is
-  usually false), so confirm a finding on the screenshot before acting on it.
+  usually false), and its `nested-cards` finding fires on every phone or device mock of the product, which
+  `ai-slop.md` exempts: note it as exempt and move on. Confirm any other finding on the screenshot before acting.
 
 Done when every rule above was checked against the screens, and what could not be checked (no screenshots, no
 detector) is listed.

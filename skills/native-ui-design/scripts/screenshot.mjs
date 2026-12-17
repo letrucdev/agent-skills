@@ -3,7 +3,8 @@
 // Needs Node 22+ (built-in WebSocket) and Chrome; no npm packages.
 // Usage: node screenshot.mjs <url or file> <out.png> [--width 1440] [--height 900] [--dark] [--reduced-motion]
 //        [--scroll] [--click <css selector>] [--wait <ms after load or click, default 1500>] [--timeout <ms, default 60000>]
-//        [--viewport-only] [--hide <css selectors>] [--hide-cookie-banners]
+//        [--viewport-only] [--hide <css selectors>] [--hide-cookie-banners] [--storage key=value]
+// --click and --storage may repeat: clicks run in order, each followed by --wait; storage is set before the page loads.
 import { spawn } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -13,12 +14,13 @@ import { pathToFileURL } from 'node:url';
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(`--${name}`);
 const opt = (name, fallback) => (args.includes(`--${name}`) ? args[args.indexOf(`--${name}`) + 1] : fallback);
-const valued = ['--width', '--height', '--click', '--wait', '--timeout', '--hide'];
+const opts = (name) => args.flatMap((a, i) => (a === `--${name}` ? [args[i + 1]] : []));
+const valued = ['--width', '--height', '--click', '--wait', '--timeout', '--hide', '--storage'];
 const [target, out] = args.filter((a, i) => !a.startsWith('--') && !valued.includes(args[i - 1]));
 // shortcut: common consent-banner hooks only, for screenshots of other sites; add --hide for the rest.
 const COOKIE_BANNERS = '#onetrust-consent-sdk, #CybotCookiebotDialog, #usercentrics-root, .fc-consent-root, #truste-consent-track, [id*="cookie" i][role="dialog"], [class*="cookie-banner" i], [class*="consent-banner" i], [aria-label*="cookie" i]';
 if (!target || !out) {
-  console.error('Usage: node screenshot.mjs <url or file> <out.png> [--width 1440] [--height 900] [--dark] [--reduced-motion] [--scroll] [--click <selector>] [--wait <ms>] [--timeout <ms>] [--viewport-only] [--hide <selectors>] [--hide-cookie-banners]');
+  console.error('Usage: node screenshot.mjs <url or file> <out.png> [--width 1440] [--height 900] [--dark] [--reduced-motion] [--scroll] [--click <selector>] [--wait <ms>] [--timeout <ms>] [--viewport-only] [--hide <selectors>] [--hide-cookie-banners] [--storage key=value]');
   process.exit(2);
 }
 const width = Number(opt('width', 1440));
@@ -62,6 +64,12 @@ try {
     { name: 'prefers-color-scheme', value: flag('dark') ? 'dark' : 'light' },
     { name: 'prefers-reduced-motion', value: flag('reduced-motion') ? 'reduce' : 'no-preference' },
   ] });
+  const storage = Object.fromEntries(opts('storage').map((kv) => [kv.slice(0, kv.indexOf('=')), kv.slice(kv.indexOf('=') + 1)]));
+  if (Object.keys(storage).length) {
+    await send('Page.addScriptToEvaluateOnNewDocument', {
+      source: `try { for (const [k, v] of Object.entries(${JSON.stringify(storage)})) localStorage.setItem(k, v); } catch {}`,
+    });
+  }
   await send('Page.navigate', { url });
   while (!events.includes('Page.loadEventFired')) await sleep(50);
   await sleep(wait);
@@ -71,8 +79,7 @@ try {
       scrollTo(0, y); await new Promise(r => setTimeout(r, 250)); } scrollTo(0, 0); })()`);
     await sleep(wait);
   }
-  const selector = opt('click');
-  if (selector) {
+  for (const selector of opts('click')) {
     const { result } = await evaluate(`(() => { const el = document.querySelector(${JSON.stringify(selector)}); el?.click(); return !!el; })()`);
     if (!result.value) throw new Error(`No element matches ${selector}`);
     await sleep(wait);
