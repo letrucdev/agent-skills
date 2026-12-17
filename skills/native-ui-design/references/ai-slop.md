@@ -60,7 +60,8 @@ Icons and copy
 19. Buttons name their action ("Save changes", "Send invoice"), not "Submit" or "Get started" by default. [3]
 20. Real content from the product or the user. Invented figures that read as facts (prices, user counts, ratings,
     statistics), testimonials, customer logos and named people are marked on the page as placeholders, or left out;
-    drafted product copy and sample data inside a product mock need no mark. [3]
+    drafted product copy, sample data inside a product mock and plan limits ("up to 3 people") need no mark, as long
+    as one note covers the pricing block when its prices are invented. [3]
 
 ## Sources
 

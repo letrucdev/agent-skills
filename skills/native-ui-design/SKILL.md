@@ -1,7 +1,7 @@
 ---
 name: native-ui-design
 description: Design or restyle a user interface - a screen, component, page, mockup or prototype for a desktop, mobile or web app - after studying comparable products of the same category and asking the user which style they want, with the platform's own design language as the default (Fluent 2 / WinUI on Windows, Apple HIG on macOS and iOS, Material 3 on Android, GNOME or KDE HIG on Linux); UI and animation libraries chosen platform-first, icons from the project's set or the platform's own, text without emoji, and no generic AI-generated look. Use whenever a task creates or changes UI.
-compatibility: Any Agent Skills client. Needs web access to read the platform's official guidelines and study comparable products. Uses grill-me from this repository and find-skills from vercel-labs/skills; npx for the web checker; a headless browser for screenshots when available.
+compatibility: Any Agent Skills client. Needs web access to read the platform's official guidelines and study comparable products. Uses grill-me from this repository and find-skills from vercel-labs/skills; npx for the web checker; Node 22+ and Chrome for scripts/screenshot.mjs.
 ---
 
 # Native UI design
@@ -32,7 +32,8 @@ Before proposing a style, look at how the best products of the same category and
 - Name the category in a few words (an AI or developer tool's landing page, a team productivity app, a banking app, a
   photo editor for macOS) and pick 3 to 5 leading, current products in it. For a native app, include apps the
   platform's maker showcases (Apple Design Award winners, apps featured in the Microsoft Store or Google Play).
-- Open their sites or app pages and take screenshots when you can. Note what they share: layout and density, type,
+- Open their sites or app pages and take screenshots when you can (`scripts/screenshot.mjs`, which stops after its
+  `--timeout`; skip a site that still hangs, and dismiss or ignore a cookie banner that covers the page). Note what they share: layout and density, type,
   colour and theme (light or dark), imagery (product screenshots, illustration, video), motion, the tone of the copy,
   and the UI library or framework they build on when it shows. For example, AI and developer-tool landing pages
   largely follow Vercel's look: dark or monochrome, product and code in view, tight sans type, restrained colour.
@@ -51,13 +52,18 @@ Done when the category's shared conventions are written down with 3 to 5 URLs.
   design work, showing what step 2 found:
   - **Style**: the recommended option first. For a native app, it is the platform's design language ("Fluent 2 /
     WinUI 3", "Apple HIG with Liquid Glass", "Material 3", "GNOME HIG / libadwaita") with the category's conventions
-    applied inside it; for the web, it follows [references/web.md](references/web.md). Other options: the
-    category's convention (named after the products it comes from, "like Vercel and Linear"), a brand look from the
-    user's colours and type, and a way to describe their own.
+    applied inside it; for the web, it follows [references/web.md](references/web.md). Then two or three distinct
+    alternatives, each named after what makes it different and the products it comes from (for example "dark and
+    monochrome, like Vercel and Linear" next to a recommended "light with one accent, like Todoist and Basecamp"), a
+    brand look from the user's colours and type, and a way to describe their own. No two options may describe the
+    same look.
   - **Brand colour**: the user's colour, if any; otherwise you pick one accent that meets contrast, not purple, and
     name it in the report.
   - **Motion level**: purposeful motion only (Recommended: it carries no risk of the AI look and stays light), or
-    also decorative effects (see step 5 › Motion); the user's answer decides, whichever is recommended.
+    purposeful plus decorative effects (see step 5 › Motion).
+
+Ask these three questions in one round; the rest of `grill-me` (red flags, the confirmed decision list) runs only when
+the request has more open decisions than these.
 
 Cross-platform apps need one more question: [references/cross-platform.md](references/cross-platform.md).
 
@@ -84,7 +90,8 @@ end of `ai-slop.md` are background: its rules are stated in full there.
 Then look up agent skills for the platform, the UI framework and the chosen libraries: run
 `npx skills find <platform, framework or library>` (install `find-skills` first if missing:
 `npx skills add https://github.com/vercel-labs/skills --skill find-skills`). Each reference file lists known
-candidates; prefer one the platform's or library's maker publishes. Show the user each candidate (name, source,
+candidates; prefer one the platform's or library's maker publishes. When the search misses a candidate the reference
+file names, list its source repository (`npx skills add <owner/repo> --list`) and propose it by its exact source. Show the user each candidate (name, source,
 installs, what it covers) and ask before installing it. A skill that contradicts the official guidelines loses; note
 the conflict in the report.
 
@@ -112,7 +119,8 @@ each skill candidate has the user's decision.
     than 5 seconds on its own can be paused (WCAG 2.2.2).
 - **Icons**, in this order: the set the project already uses; the platform's own (SF Symbols, Segoe Fluent Icons /
   Fluent System Icons, Material Symbols, GNOME symbolic icons, Breeze); a maintained library (Lucide, Phosphor, ...).
-  One set per product. Every icon comes from that set, never an emoji, a Unicode glyph or a hand-drawn SVG.
+  One set per product. Every icon comes from that set, through its package, font or the set's own SVG files copied
+  inline with the version noted; never an emoji, a Unicode glyph or an SVG drawn by hand.
 - **Accessibility and adaptation**, as the platform's guidelines define them (each reference file links the pages):
   light and dark following the system setting, contrast, touch and click target sizes, text that scales with the
   user's setting, keyboard and screen reader use, headings in order without skipped levels (a mock or card inside
@@ -130,10 +138,13 @@ each skill candidate has the user's decision.
   platform.
 - When the app can run, take screenshots of each changed screen in light and dark mode, and at a phone width when it
   has one, and look at them; fix what breaks the guidelines. For the web, `web.md` › "Screenshots" gives the commands.
-  Check motion with reduce-motion on and off.
+- Check motion with reduce-motion on and off, and capture every animated element mid-animation and after it ends (mid
+  scroll, after a click), not only at rest: a library can turn a keyframe into an unexpected transform.
 - Web: also run `npx impeccable detect <src folder or URL>` ([pbakaus/impeccable](https://github.com/pbakaus/impeccable)),
   after asking the user, since npx downloads it. Fix each finding, or record in the report why it is a false
-  positive or does not apply to the chosen style; do not rewrite correct code only to silence it.
+  positive or does not apply to the chosen style; do not rewrite correct code only to silence it. The detector reads
+  the source statically: it misses logical properties such as `padding-block` (a `cramped-padding` finding there is
+  usually false), so confirm a finding on the screenshot before acting on it.
 
 Done when every rule above was checked against the screens, and what could not be checked (no screenshots, no
 detector) is listed.

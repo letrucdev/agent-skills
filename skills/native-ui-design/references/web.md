@@ -36,25 +36,22 @@ Visible, 2.5.8 Target Size (Minimum).
 
 ## Screenshots
 
-Headless Chrome (on macOS: `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"`) follows the operating
-system's theme unless told otherwise:
+Use [../scripts/screenshot.mjs](../scripts/screenshot.mjs) (Node 22+ and Chrome, no packages). It drives headless
+Chrome in real time through the DevTools Protocol, so animations and scroll reveals run, and it emulates the colour
+scheme, reduced motion and any width, including phone widths below Chrome's window minimum:
 
 ```bash
-chrome --headless=new --hide-scrollbars --virtual-time-budget=5000 --window-size=1440,2400 \
-  --blink-settings=preferredColorScheme=1 --screenshot=/abs/path/light.png file:///abs/path/index.html  # 1 = light
-chrome ... --blink-settings=preferredColorScheme=0 --screenshot=/abs/path/dark.png ...                   # 0 = dark
-chrome ... --force-prefers-reduced-motion --screenshot=/abs/path/reduced.png ...                         # reduce motion
+S=<skill folder>/scripts/screenshot.mjs
+node $S index.html light.png --scroll                        # full page, light, scroll reveals run
+node $S index.html dark.png --dark --scroll
+node $S index.html reduced.png --reduced-motion
+node $S index.html phone.png --width 390 --height 844 --scroll
+node $S index.html demo.png --click '#play-demo' --wait 600   # a frame mid-animation
 ```
 
-- Give `--screenshot` an absolute path: with a relative one Chrome writes nothing and prints no error.
-- `--force-dark-mode` does not switch the page's `prefers-color-scheme`; use `preferredColorScheme`.
-- Headless Chrome will not shrink the window below about 500px. For a phone width, use Playwright or Puppeteer
-  device emulation when available, or a temporary wrapper page with `<iframe style="width:390px">` around the page,
-  deleted afterwards.
-- `--virtual-time-budget` runs scripts but freezes CSS animations and transitions at their start: content revealed on
-  scroll looks missing, and a looping demo shows its first frame. Check the content with the reduce-motion capture.
-  To see a frame mid-animation, capture a temporary copy with a negative `animation-delay` on the element, or use
-  Playwright or Puppeteer in real time (wait, then capture); delete the copies afterwards.
+`--wait` sets the pause after loading and after a click (default 1500 ms); `--timeout` stops a page that hangs
+(default 60000 ms); set `CHROME` when Chrome is not in its usual place. Plain `chrome --headless --screenshot` freezes
+CSS animations at their start and hangs on some module imports, so it shows animated content as missing.
 
 ## Agent skill candidates
 
