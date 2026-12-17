@@ -1,6 +1,6 @@
 ---
 name: research-first-workflow
-compatibility: Any Agent Skills client (Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, ...). Needs git, npx for the skills CLI, and internet access for web search and page fetch. Uses the grilling and domain-modeling skills from mattpocock/skills and find-skills from vercel-labs/skills.
+compatibility: Any Agent Skills client (Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, ...). Needs git, npx for the skills CLI, and internet access for web search and page fetch. Uses grill-me from this repository, domain-modeling from mattpocock/skills and find-skills from vercel-labs/skills.
 description: A research-first way to build a feature, fix a bug or refactor in any codebase - interview the user first (unclear terms and principles searched, then confirmed with the user), work on a branch, research the official docs of the versions in use and how well-maintained projects solve the same problem, reuse libraries, framework tooling and agent skills instead of hand-written code, ask the user which authentication method and authorization model to use and implement them with a library that supports them, keep relational schemas in 3NF and queries free of injection and N+1, assess before editing, implement with Clean Code inside the project's structure (named constants and enums, comments only for the why, the project's linter and formatter passing), and merge only after review and passing tests. Use before any non-trivial change, and whenever a change touches a library or framework.
 ---
 
@@ -40,20 +40,21 @@ this skill; the principles SOLID, Clean Code, Clean Architecture and DDD are inc
 4. When no one can answer, use the authoritative definition and record the term, its source and the open question in
    the decision log.
 
-**Then interview the user before any work.** Use the `grilling` skill from
-[mattpocock/skills](https://github.com/mattpocock/skills) (the model-invocable core of its `grill-me` and
-`grill-with-docs`): invoke it, or read its `SKILL.md` when the agent cannot invoke one skill from another. Use it to settle the goal, scope, constraints, edge cases and what "done" means. Also use
-`domain-modeling` from the same repository when the project keeps a glossary or ADRs. Look up facts in the code
-yourself; put only decisions to the user. Start step 0 once the user confirms the shared understanding, and carry the
-answers into steps 3 and 4. If `grilling` is not installed, ask the user to install it
-(`npx skills add https://github.com/mattpocock/skills --skill grilling`); meanwhile interview the same way: rounds of
-numbered questions, each with your recommended answer, until every decision is settled. When no one can answer, take
-your recommended answers and record each question and answer in the decision log.
+**Then interview the user before any work.** Use the `grill-me` skill from this repository: invoke it, or read its
+`SKILL.md` when the agent cannot invoke one skill from another. Use it to settle the goal, scope, constraints, edge
+cases and what "done" means, and to raise every odd or risky point of the request before anything else. Also use
+`domain-modeling` from [mattpocock/skills](https://github.com/mattpocock/skills) when the project keeps a glossary or
+ADRs. Start step 0 once the user confirms the decision list, and carry it into steps 3 and 4. If `grill-me` is not
+installed, ask the user to install it (`npx skills add https://github.com/letrucdev/agent-skills --skill grill-me`).
+When no one can answer, take your recommended answers and record each question and answer in the decision log.
 
 **Asking means stopping.** Asking the user means ending your turn with the questions and waiting for the answers,
 before any edit. "No one can answer", here and in the reference files, applies only when the user or the project's
 instructions say so (for example "I am not available, decide yourself"). A session that only looks non-interactive,
 such as a print-mode or scripted run, is not a reason to take the recommended answers: ask and stop.
+
+**Ask with choices.** Every question in this skill and its reference files, inside the interview or later, is asked
+the way `grill-me` step 4 asks: options with the recommended one first, and a way to type a different decision.
 
 **Authentication and authorization are always the user's choice.** When the change touches authentication,
 authorization, sessions, tokens or access to protected data, read [references/security.md](references/security.md)
