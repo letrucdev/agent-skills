@@ -69,6 +69,10 @@ migrations or SQL queries, ask its section 1 questions in this interview (`snake
 date-times are stored) unless the project's conventions already answer them, and apply the rest of the file: 3NF
 unless a denormalization is recorded with its reason, no SQL injection, no N+1 queries, no redundant indexes or
 oversized columns, pagination, sorting, search and filtering in the backend and the database, English codes in compared columns, defaults in the database, and a review of every database change.
+**User interfaces follow the `native-ui-design` skill.** When the change creates or changes a screen, component,
+page or mockup, invoke it (or read its `SKILL.md`) and ask its style question in this interview unless the project's
+design system or the user already settled the style; install it if missing
+(`npx skills add https://github.com/letrucdev/agent-skills --skill native-ui-design`).
 
 ## 0. Work on a branch
 
@@ -147,7 +151,7 @@ agent skills with `find-skills` for every library in use and every deep technica
 security, performance, infrastructure, …), and each library's MCP server and CLI generators. Each
 section ends with what to record in the assessment. When the change touches authentication or authorization, also
 apply [references/security.md](references/security.md); when it touches a relational database, also apply
-[references/database.md](references/database.md).
+[references/database.md](references/database.md); when it touches a user interface, also apply `native-ui-design`.
 
 ## 4. Assess before editing
 

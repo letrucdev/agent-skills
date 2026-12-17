@@ -82,7 +82,8 @@ record is a must-fix whose fix names the constant, enum, helper, library, comman
     formatter or `.editorconfig` for a language in use (fix: the language's or framework's standard tool, installed
     after the user confirms); rules disabled file-wide or without a reason; editor-only style settings that the
     repository's config does not share;
-  - records, comments or commit messages not in English when the user did not ask for another language.
+  - records, comments or commit messages not in English when the user did not ask for another language;
+  - emoji in comments, commit messages, documents or product text the user did not ask for.
 - **Security** (`security.md`, every section), whenever code in scope authenticates users, issues or checks tokens,
   or decides access:
   - the authentication method and authorization model are recorded with the user's decision; a missing record is a
@@ -125,7 +126,25 @@ record is a must-fix whose fix names the constant, enum, helper, library, comman
   - pagination, sorting, search and filtering done outside the database without a recorded approval and reason:
     search for rows fetched in full and then sliced, filtered, sorted or searched in backend code, endpoints that
     return a whole table, frontend components that page or filter full lists, and page sizes without a maximum;
+  - concurrency: search for check-then-act, read-modify-write, writes that a retry or a resent message repeats, and
+    rows read outside the lock; each needs a constraint, an atomic statement, a version check, a lock or an
+    idempotency key, in the order `database.md` › "Concurrency: no lost updates, no duplicates" gives, and a
+    concurrent test, otherwise must-fix;
   - the database's agent-skill lookup recorded (`database.md` › "Agent skills and review for every database change").
+- **UI** (the `native-ui-design` skill, every step and `references/ai-slop.md`), whenever code in scope creates or
+  changes a user interface; load the skill (install it if missing:
+  `npx skills add https://github.com/letrucdev/agent-skills --skill native-ui-design`):
+  - the comparable products studied (URLs), and the style, brand colour and motion level recorded with the user's
+    decision, the project's design system, or the user's description; a missing decision goes under "Questions for
+    the user";
+  - components and animation from the library order of `references/libraries-and-motion.md`, each added library
+    approved by the user; decorative motion only with the user's approval; every animation behind the reduce-motion
+    setting;
+  - the platform's own components, text styles, colours and materials through its API, not imitations; cite the
+    guideline page;
+  - icons from one set, in the skill's order; search for emoji, Unicode glyphs and inline hand-drawn SVG used as icons;
+  - the theme chosen (every offered theme complete), decoration from a licensed source with its credit recorded, text scaling, target sizes, headings in order, labels for screen readers;
+  - each rule of `ai-slop.md` broken outside the native defaults that file exempts;
 - **Business**: every rule, state, limit, permission and message in the business sources is implemented correctly in
   scope; nothing in scope contradicts them; nothing is built that they do not ask for. Quote the document line for
   each finding.
@@ -159,6 +178,10 @@ Use this shape, headings translated into the user's language, and one bullet per
 - `path/to/migration.sql:12`: <what is wrong>. Rule: `database.md` › "<exact heading>". Fix: <the type,
   constraint, index, query API or default to use>.
 
+## Must fix: UI
+- `path/to/screen.ext:30`: <what is wrong>. Rule: `native-ui-design` <step or `ai-slop.md` rule>. Guideline: <the
+  platform page, with its URL>. Fix: <the component, token, icon or API to use>.
+
 ## Must fix: business
 - `path/to/file.ext:88`: <behaviour> contradicts <doc path or URL>: "<quoted line>". Fix: <the correct behaviour>.
 
@@ -168,8 +191,8 @@ Use this shape, headings translated into the user's language, and one bullet per
 ## Questions for the user
 - <Only when two documents contradict each other or a business rule is ambiguous; give a recommended answer.>
 
-**Summary**: <n> must fix (conventions), <n> must fix (security), <n> must fix (database), <n> must fix
-(business), <n> intentional; worst issue: <one line>.
+**Summary**: <n> must fix (conventions), <n> must fix (security), <n> must fix (database), <n> must fix (UI),
+<n> must fix (business), <n> intentional; worst issue: <one line>.
 ```
 
 Leave out an empty section. End by offering to fix the must-fix items; fixes then follow the
