@@ -6,8 +6,8 @@ The web has no design language of its own. The recommended style for SKILL.md st
 2. The look of the operating system the product targets, when the web app is packaged as a desktop or phone app
    (Electron, Tauri, a PWA installed on one platform): read that platform's reference file and use its web kit
    where one exists (Fluent UI React for Windows).
-3. For a standalone site: the conventions of its category from SKILL.md step 2 (for example Vercel's look for an AI
-   or developer tool), built on the platform defaults below.
+3. For a standalone site: the structure and visual personality of its category from SKILL.md step 2, built on the
+   platform defaults below.
 
 The other options of step 3 (a brand look, the user's own description) stay on offer.
 

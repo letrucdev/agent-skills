@@ -34,7 +34,9 @@ Components, after the project's own library:
 - Otherwise an accessible library for the framework, styled to the chosen look: shadcn/ui on Radix
   (https://ui.shadcn.com/, https://www.radix-ui.com/) or React Aria (https://react-spectrum.adobe.com/react-aria/) for
   React; the framework's equivalent elsewhere. A page with no framework uses native HTML elements.
-- shadcn/ui's default theme is itself a common AI look: change its colour, radius and type to the chosen style.
+- shadcn/ui's default theme (neutral greys, black and white) is itself a common AI look and a monochrome style of
+  its own: re-theme every token to the chosen style, the background, card, muted, border and chart colours as well as
+  the primary colour, and its radius and type.
 
 Motion, in this order. A page without a framework usually needs no animation library at all: steps 1 and 2 cover
 hover and press feedback, reveals, scroll-linked effects and state changes.

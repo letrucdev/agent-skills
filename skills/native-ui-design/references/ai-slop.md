@@ -12,7 +12,8 @@ guidelines win over them: the system font (San Francisco, Segoe UI Variable, Rob
 system material (Liquid Glass, Mica, Acrylic), Material 3 motion and the platform's card components stay when the
 chosen style is native, provided they come from the platform's API. An imitation (a CSS frosted panel posing as Liquid
 Glass, a hand-made Mica) counts as slop. Likewise a look the user chose in SKILL.md step 3, such as the category's
-convention (a dark, monochrome page like Vercel's), keeps the traits it is defined by; the other rules still apply.
+convention (a saturated brand colour filling sections, a dark monochrome page), keeps the traits it is defined by;
+the other rules still apply.
 A mock of the product's own interface (a board with task cards, an editor, a chat) shows real UI and is exempt from
 the layout rules 8 and 9. Every rule applies in full to everything else.
 
@@ -64,6 +65,8 @@ Icons and copy
     statistics), testimonials, customer logos and named people are marked on the page as placeholders, or left out;
     drafted product copy, sample data inside a product mock and plan limits ("up to 3 people") need no mark, as long
     as one note covers the pricing block when its prices are invented. [3]
+21. As much colour, imagery and warmth as the category's products show (SKILL.md step 2): a page reduced to grey text,
+    white space and one accent when its category is colourful and full of people is a generic look of its own.
 
 ## Sources
 

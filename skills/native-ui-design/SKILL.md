@@ -35,16 +35,23 @@ Before proposing a style, look at how the best products of the same category and
 - Open their sites or app pages and take screenshots when you can: `scripts/screenshot.mjs <url> <out.png>
   --viewport-only --hide-cookie-banners` captures the first screen without the usual consent banners (add
   `--hide '<selector>'` for one it misses, drop `--viewport-only` for the whole page). It stops after `--timeout`; skip
-  a site that still hangs. Note what they share: layout and density, type,
-  colour and theme (light or dark), imagery (product screenshots, illustration, video), motion, the tone of the copy,
-  and the UI library or framework they build on when it shows. For example, AI and developer-tool landing pages
-  largely follow Vercel's look: dark or monochrome, product and code in view, tight sans type, restrained colour.
+  a site that still hangs.
+- Write down what they share in two parts:
+  - **Structure**: layout and density, sections, components, the UI library or framework when it shows.
+  - **Visual personality**: how much colour and how it is used (a saturated brand colour filling whole sections, or
+    neutral pages with one accent), light or dark, imagery (photos of people, illustration, product UI in device
+    frames, video), the character of the type (rounded and friendly, geometric, editorial, technical), warmth and
+    energy, motion, and the tone of the copy.
+  The personality belongs to the category, not to a famous site: a language-learning, kids or fitness app is warm,
+  colourful and full of people; a developer tool is often neutral and technical. Never carry one category's look into
+  another.
 - Keep each product's URL. Take conventions and ideas, then adapt them to the user's product and platform. Never copy
   a product's logo, illustrations, copy or a page as a whole.
 - A convention that needs real content (customer logos, press or customer quotes, user counts, awards) is used only
   when the user supplies that content; otherwise leave the section out.
 
-Done when the category's shared conventions are written down with 3 to 5 URLs.
+Done when the category's structure and visual personality are written down with 3 to 5 URLs and the screenshot
+paths. When another agent builds the design, hand it both parts and the screenshots, not the layout alone.
 
 ## 3. Settle the style
 
@@ -55,10 +62,11 @@ Done when the category's shared conventions are written down with 3 to 5 URLs.
   - **Style**: the recommended option first. For a native app, it is the platform's design language ("Fluent 2 /
     WinUI 3", "Apple HIG with Liquid Glass", "Material 3", "GNOME HIG / libadwaita") with the category's conventions
     applied inside it; for the web, it follows [references/web.md](references/web.md). Then two or three distinct
-    alternatives, each named after what makes it different and the products it comes from (for example "dark and
-    monochrome, like Vercel and Linear" next to a recommended "light with one accent, like Todoist and Basecamp"), a
-    brand look from the user's colours and type, and a way to describe their own. No two options may describe the
-    same look.
+    alternatives, each described by its visual personality and named after the products of this category it comes
+    from (for example, for a team task app: "light with one bright accent, like Todoist and Trello" next to "dark and
+    monochrome, like Linear"), a brand look from the user's colours and type, and a way to describe their own. Name
+    only products studied in step 2, never a famous site from another category. No two options may describe the same
+    look.
   - **Brand colour**: the user's colour, if any; otherwise you pick one accent that meets contrast, not purple, and
     name it in the report.
   - **Motion level**: purposeful motion only (Recommended: it carries no risk of the AI look and stays light), or
@@ -106,6 +114,9 @@ lookup when it is chosen.
 - **Components**: in the order of `libraries-and-motion.md`: the project's library, then the platform's own
   controls and official kit, then a maintained, accessible library styled to the chosen look. Ask before adding a
   library, and look up its agent skill as step 4 does. Draw a custom control only when none of these has one, styled with the system or design tokens.
+- **Visual personality**: match the one step 2 recorded for the category and the style chosen in step 3: as much
+  colour, imagery and warmth as the category's products show. The rules of `ai-slop.md` remove habits; they do not
+  ask for less colour, fewer images or a plainer page.
 - **Type, colour and materials**: the system font through the platform's text styles, the system or theme colours
   (accent, dynamic colour), and materials through the platform's API (Liquid Glass, Mica). An imitation in CSS or
   images of a system material is not native.
