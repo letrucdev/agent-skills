@@ -13,9 +13,10 @@ The other options of step 3 (a brand look, the user's own description) stay on o
 
 ## Platform defaults
 
-- **Font**: `system-ui` for interface text (navigation, buttons, labels, headings), which renders the operating
-  system's own UI font; `sans-serif` or a chosen text face for long paragraphs, since `system-ui` is not meant for
-  body text and can render Latin text poorly with some CJK system fonts.
+- **Font**: `system-ui, sans-serif` for the whole interface, including the short paragraphs of a landing page; it
+  renders the operating system's own UI font. Long reading (articles, documentation) gets a chosen text face instead,
+  since `system-ui` is not meant for long text and can render Latin text poorly with some CJK system fonts. Avoid
+  mixing `system-ui` headings with `sans-serif` paragraphs: on macOS that pairs San Francisco with Helvetica.
   https://developer.mozilla.org/en-US/docs/Web/CSS/font-family
 - **Theme**: `color-scheme: light dark` on the root and `prefers-color-scheme` or `light-dark()` for custom colours,
   so light and dark follow the system; native form controls then follow too.
@@ -40,16 +41,20 @@ system's theme unless told otherwise:
 
 ```bash
 chrome --headless=new --hide-scrollbars --virtual-time-budget=5000 --window-size=1440,2400 \
-  --blink-settings=preferredColorScheme=1 --screenshot=light.png file:///path/index.html   # 1 = light
-chrome ... --blink-settings=preferredColorScheme=0 --screenshot=dark.png ...                # 0 = dark
+  --blink-settings=preferredColorScheme=1 --screenshot=/abs/path/light.png file:///abs/path/index.html  # 1 = light
+chrome ... --blink-settings=preferredColorScheme=0 --screenshot=/abs/path/dark.png ...                   # 0 = dark
+chrome ... --force-prefers-reduced-motion --screenshot=/abs/path/reduced.png ...                         # reduce motion
 ```
 
+- Give `--screenshot` an absolute path: with a relative one Chrome writes nothing and prints no error.
 - `--force-dark-mode` does not switch the page's `prefers-color-scheme`; use `preferredColorScheme`.
 - Headless Chrome will not shrink the window below about 500px. For a phone width, use Playwright or Puppeteer
   device emulation when available, or a temporary wrapper page with `<iframe style="width:390px">` around the page,
   deleted afterwards.
-- `--virtual-time-budget` lets scripts and entrance animations finish before the capture; capture again with reduced
-  motion forced (Playwright's `reducedMotion: 'reduce'`) when the page animates.
+- `--virtual-time-budget` runs scripts but freezes CSS animations and transitions at their start: content revealed on
+  scroll looks missing, and a looping demo shows its first frame. Check the content with the reduce-motion capture.
+  To see a frame mid-animation, capture a temporary copy with a negative `animation-delay` on the element, or use
+  Playwright or Puppeteer in real time (wait, then capture); delete the copies afterwards.
 
 ## Agent skill candidates
 

@@ -38,6 +38,8 @@ Before proposing a style, look at how the best products of the same category and
   largely follow Vercel's look: dark or monochrome, product and code in view, tight sans type, restrained colour.
 - Keep each product's URL. Take conventions and ideas, then adapt them to the user's product and platform. Never copy
   a product's logo, illustrations, copy or a page as a whole.
+- A convention that needs real content (customer logos, press or customer quotes, user counts, awards) is used only
+  when the user supplies that content; otherwise leave the section out.
 
 Done when the category's shared conventions are written down with 3 to 5 URLs.
 
@@ -54,7 +56,8 @@ Done when the category's shared conventions are written down with 3 to 5 URLs.
     user's colours and type, and a way to describe their own.
   - **Brand colour**: the user's colour, if any; otherwise you pick one accent that meets contrast, not purple, and
     name it in the report.
-  - **Motion level**: purposeful motion only (Recommended), or also decorative effects (see step 5 › Motion).
+  - **Motion level**: purposeful motion only (Recommended: it carries no risk of the AI look and stays light), or
+    also decorative effects (see step 5 › Motion); the user's answer decides, whichever is recommended.
 
 Cross-platform apps need one more question: [references/cross-platform.md](references/cross-platform.md).
 
@@ -85,8 +88,9 @@ candidates; prefer one the platform's or library's maker publishes. Show the use
 installs, what it covers) and ask before installing it. A skill that contradicts the official guidelines loses; note
 the conflict in the report.
 
-Done when every guideline page the design relies on has been read and its URL kept, and each skill candidate has the
-user's decision.
+Done when every guideline page the design relies on has been read and its URL kept, the lookup ran for the platform
+and the UI framework (and for each library chosen in step 5, when there is one; native HTML and CSS need none), and
+each skill candidate has the user's decision.
 
 ## 5. Design
 
@@ -99,11 +103,13 @@ user's decision.
 - **Motion**, with the animation library order of `libraries-and-motion.md`:
   - Purposeful motion is the default: feedback on press, hover and drag; transitions between states, views and pages;
     one focal moment in the hero or a product demo that plays itself; content revealed once as it scrolls into view.
-  - Decorative motion (parallax, particles, animated backgrounds, cursor effects) only after the user approved it in
-    step 3.
-  - Every animation honours the system's reduce-motion setting (it stops, or becomes a plain fade), animates
-    transform and opacity, and lets content be read without waiting for it. Anything that moves for more than 5
-    seconds on its own can be paused (WCAG 2.2.2).
+  - Decorative motion (parallax, scroll-linked transforms, an animated illustration of the product, cursor effects)
+    only after the user approved it in step 3. Orbs, blobs, glows and gradient washes stay out even when animated
+    (`ai-slop.md` rule 3).
+  - Every animation honours the system's reduce-motion setting (it stops, or becomes a plain fade) and lets content be
+    read without waiting for it. Movement and scale use transform and opacity; colour, background and border may
+    transition too; layout properties (width, height, top, margin) are never animated. Anything that moves for more
+    than 5 seconds on its own can be paused (WCAG 2.2.2).
 - **Icons**, in this order: the set the project already uses; the platform's own (SF Symbols, Segoe Fluent Icons /
   Fluent System Icons, Material Symbols, GNOME symbolic icons, Breeze); a maintained library (Lucide, Phosphor, ...).
   One set per product. Every icon comes from that set, never an emoji, a Unicode glyph or a hand-drawn SVG.
@@ -126,8 +132,8 @@ user's decision.
   has one, and look at them; fix what breaks the guidelines. For the web, `web.md` › "Screenshots" gives the commands.
   Check motion with reduce-motion on and off.
 - Web: also run `npx impeccable detect <src folder or URL>` ([pbakaus/impeccable](https://github.com/pbakaus/impeccable)),
-  after asking the user, since npx downloads it. Fix what it reports, or say why a finding does not apply to the
-  chosen style.
+  after asking the user, since npx downloads it. Fix each finding, or record in the report why it is a false
+  positive or does not apply to the chosen style; do not rewrite correct code only to silence it.
 
 Done when every rule above was checked against the screens, and what could not be checked (no screenshots, no
 detector) is listed.
