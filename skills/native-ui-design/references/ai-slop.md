@@ -5,13 +5,16 @@ phrases on every product. Anthropic traces it to distributional convergence: wit
 most common choice of its training data. Each rule below names a habit to replace with a choice the product's content,
 the platform or the user's brief justifies.
 
-## Native defaults are not slop
+## Native defaults and chosen looks are not slop
 
 The lists this file draws on ban system fonts, Inter and Roboto, glass effects and bouncy motion. The platform's
 guidelines win over them: the system font (San Francisco, Segoe UI Variable, Roboto, Adwaita Sans, `system-ui`), a
 system material (Liquid Glass, Mica, Acrylic), Material 3 motion and the platform's card components stay when the
 chosen style is native, provided they come from the platform's API. An imitation (a CSS frosted panel posing as Liquid
-Glass, a hand-made Mica) counts as slop. Every rule applies in full to web pages, marketing pages and any custom style.
+Glass, a hand-made Mica) counts as slop. Likewise a look the user chose in SKILL.md step 3, such as the category's
+convention (a dark, monochrome page like Vercel's), keeps the traits it is defined by; the other rules still apply.
+A mock of the product's own interface (a board with task cards, an editor, a chat) shows real UI and is exempt from
+the layout rules 8 and 9. Every rule applies in full to everything else.
 
 ## Rules
 
@@ -22,8 +25,8 @@ Colour and surfaces
 2. Headings and figures in solid colour, without gradient text. [5][7]
 3. Backgrounds without decorative orbs, blurred blobs, radial halos, spotlight glows or coloured glow shadows. [4][5][7]
 4. A hero that shows the product or its content, not a gradient wash or an abstract SVG. [3][4][6]
-5. A palette chosen for the product, not the reflex cream or beige background, terracotta accent, or near-black page
-   with one acid accent. [3][4][5]
+5. A palette chosen for the product, not by reflex: a cream or beige background with a terracotta accent, or a
+   near-black page with one neon accent. A dark theme that follows the system setting is not this. [3][4][5]
 
 Type
 
@@ -35,8 +38,9 @@ Type
 Layout and components
 
 8. Content grouped by meaning, not chopped into identical rounded cards: no cards inside cards, sections styled as
-   cards, one radius and one shadow on everything. [3][4][5][6][7]
-9. No feature grid of icon tiles stacked over headings. [5][6]
+   cards, one radius and one shadow on everything. Plans and features read well as columns or a list divided by
+   space and rules. [3][4][5][6][7]
+9. No feature grid of icon tiles stacked over headings: put a plain icon beside its heading, or none. [5][6]
 10. No coloured stripe down one side of cards. [5][7]
 11. No tracked all-caps eyebrow or kicker above headings, and no chip above the hero title. [3][5]
 12. Headlines without one word picked out in another colour or style. [3]
@@ -44,17 +48,19 @@ Layout and components
 14. Labels and links without decoration: no "A · B · C" meta strings, no "WORD — fragment" labels, no arrow on every
     link and button. [3]
 15. A first screen without a big-number stats strip, metric pills or invented figures. [3][6]
-16. Motion only where it explains a change: no fade-and-slide on every section, hover animation on every card,
-    bounce easing, pulsing dots or marquees, and `prefers-reduced-motion` honoured. [3][5][7]
+16. Motion with a purpose, as SKILL.md step 5 › Motion defines it: not the same fade-and-slide on every section, a
+    hover lift on every card, bounce easing, pulsing dots or marquees by habit. Decorative motion appears only when
+    the user approved it, and every animation honours the reduce-motion setting. [3][5][7]
 
 Icons and copy
 
-17. Icons from one set, the one SKILL.md step 4 picks; never emoji as icons or as decoration. [4][7]
+17. Icons from one set, the one SKILL.md step 5 picks; never emoji as icons or as decoration. [4][7]
 18. Copy in the product's own plain words, without buzzwords ("streamline", "empower", "cutting-edge", "seamless"),
     "X. No Y." aphorisms or a dash in every sentence. [5]
 19. Buttons name their action ("Save changes", "Send invoice"), not "Submit" or "Get started" by default. [3]
-20. Real content from the product or the user, or clearly marked placeholders; no invented testimonials, logos,
-    statistics or names presented as real. [3]
+20. Real content from the product or the user. Invented figures that read as facts (prices, user counts, ratings,
+    statistics), testimonials, customer logos and named people are marked on the page as placeholders, or left out;
+    drafted product copy and sample data inside a product mock need no mark. [3]
 
 ## Sources
 

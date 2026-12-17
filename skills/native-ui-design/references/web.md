@@ -1,31 +1,60 @@
 # Web
 
-The web has no design language of its own, so the style comes from somewhere else. Recommend in this order, and ask
-the user (SKILL.md step 2) unless the project or the user already settled it:
+The web has no design language of its own. The recommended style for SKILL.md step 3 is the first that applies:
 
 1. The project's design system or component library.
 2. The look of the operating system the product targets, when the web app is packaged as a desktop or phone app
    (Electron, Tauri, a PWA installed on one platform): read that platform's reference file and use its web kit
-   where one exists (Fluent UI React for Windows, Material Web or a Material library for Android).
-3. A plain, neutral look built on the platform defaults below and the project's component library.
+   where one exists (Fluent UI React for Windows).
+3. For a standalone site: the conventions of its category from SKILL.md step 2 (for example Vercel's look for an AI
+   or developer tool), built on the platform defaults below.
+
+The other options of step 3 (a brand look, the user's own description) stay on offer.
 
 ## Platform defaults
 
-- **Font**: `font-family: system-ui, sans-serif`, which renders the operating system's own UI font.
+- **Font**: `system-ui` for interface text (navigation, buttons, labels, headings), which renders the operating
+  system's own UI font; `sans-serif` or a chosen text face for long paragraphs, since `system-ui` is not meant for
+  body text and can render Latin text poorly with some CJK system fonts.
   https://developer.mozilla.org/en-US/docs/Web/CSS/font-family
-- **Theme**: `color-scheme: light dark` on the root and `prefers-color-scheme` for custom colours, so light and dark
-  follow the system; native form controls then follow too.
+- **Theme**: `color-scheme: light dark` on the root and `prefers-color-scheme` or `light-dark()` for custom colours,
+  so light and dark follow the system; native form controls then follow too.
   https://developer.mozilla.org/en-US/docs/Web/CSS/color-scheme
-- **Motion**: honour `prefers-reduced-motion`.
 - **Controls**: native HTML elements (`button`, `select`, `dialog`, `details`, `input` types) before custom widgets.
 - **Icons**: the library the project uses; otherwise a maintained library that fits the style (Lucide, Phosphor,
   Material Symbols, Fluent UI System Icons). SF Symbols are licensed for Apple platforms only and cannot ship on the web.
-- **Accessibility**: WCAG 2.2 level AA. https://www.w3.org/TR/WCAG22/
+- **Libraries and motion**: [libraries-and-motion.md](libraries-and-motion.md) › "Web".
+
+## Accessibility: WCAG 2.2 level AA
+
+Read these success criteria at the quick reference (https://www.w3.org/WAI/WCAG22/quickref/), not the whole
+specification: 1.1.1 Non-text Content, 1.3.1 Info and Relationships (headings in order), 1.4.3 Contrast (Minimum),
+1.4.4 Resize Text, 1.4.10 Reflow, 1.4.11 Non-text Contrast, 2.1.1 Keyboard, 2.2.2 Pause, Stop, Hide, 2.3.3 Animation
+from Interactions (AAA, but the basis of reduce-motion), 2.4.3 Focus Order, 2.4.6 Headings and Labels, 2.4.7 Focus
+Visible, 2.5.8 Target Size (Minimum).
+
+## Screenshots
+
+Headless Chrome (on macOS: `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"`) follows the operating
+system's theme unless told otherwise:
+
+```bash
+chrome --headless=new --hide-scrollbars --virtual-time-budget=5000 --window-size=1440,2400 \
+  --blink-settings=preferredColorScheme=1 --screenshot=light.png file:///path/index.html   # 1 = light
+chrome ... --blink-settings=preferredColorScheme=0 --screenshot=dark.png ...                # 0 = dark
+```
+
+- `--force-dark-mode` does not switch the page's `prefers-color-scheme`; use `preferredColorScheme`.
+- Headless Chrome will not shrink the window below about 500px. For a phone width, use Playwright or Puppeteer
+  device emulation when available, or a temporary wrapper page with `<iframe style="width:390px">` around the page,
+  deleted afterwards.
+- `--virtual-time-budget` lets scripts and entrance animations finish before the capture; capture again with reduced
+  motion forced (Playwright's `reducedMotion: 'reduce'`) when the page animates.
 
 ## Agent skill candidates
 
 - `web-design-guidelines` from `vercel-labs/agent-skills`: reviews web UI code against Vercel's Web Interface
-  Guidelines. `npx skills add vercel-labs/agent-skills` (installs the collection; pick the skill when asked).
-- `pbakaus/impeccable`: anti-pattern vocabulary and the `detect` checker used in SKILL.md step 5.
-- `frontend-design` from `anthropics/skills`: only when the user chose a distinctive custom look over the native or
-  neutral one, since it steers away from system fonts and defaults.
+  Guidelines. `npx skills add vercel-labs/agent-skills --skill web-design-guidelines`
+- `pbakaus/impeccable`: anti-pattern vocabulary and the `detect` checker used in SKILL.md step 6.
+- `frontend-design` from `anthropics/skills`: only when the user chose a distinctive custom look over the native,
+  category or neutral one, since it steers away from system fonts and defaults.

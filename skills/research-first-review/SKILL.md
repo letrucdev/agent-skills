@@ -134,12 +134,16 @@ record is a must-fix whose fix names the constant, enum, helper, library, comman
 - **UI** (the `native-ui-design` skill, every step and `references/ai-slop.md`), whenever code in scope creates or
   changes a user interface; load the skill (install it if missing:
   `npx skills add https://github.com/letrucdev/agent-skills --skill native-ui-design`):
-  - the style recorded with the user's decision, the project's design system, or the user's description; a missing
-    decision goes under "Questions for the user";
+  - the comparable products studied (URLs), and the style, brand colour and motion level recorded with the user's
+    decision, the project's design system, or the user's description; a missing decision goes under "Questions for
+    the user";
+  - components and animation from the library order of `references/libraries-and-motion.md`, each added library
+    approved by the user; decorative motion only with the user's approval; every animation behind the reduce-motion
+    setting;
   - the platform's own components, text styles, colours and materials through its API, not imitations; cite the
     guideline page;
   - icons from one set, in the skill's order; search for emoji, Unicode glyphs and inline hand-drawn SVG used as icons;
-  - light and dark following the system, text scaling, target sizes, labels for screen readers;
+  - light and dark following the system, text scaling, target sizes, headings in order, labels for screen readers;
   - each rule of `ai-slop.md` broken outside the native defaults that file exempts;
 - **Business**: every rule, state, limit, permission and message in the business sources is implemented correctly in
   scope; nothing in scope contradicts them; nothing is built that they do not ask for. Quote the document line for

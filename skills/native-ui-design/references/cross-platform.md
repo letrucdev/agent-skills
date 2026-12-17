@@ -1,6 +1,6 @@
 # Cross-platform frameworks
 
-Ask the user (SKILL.md step 2) whether each platform shows its own native look or the app shows one shared look on
+Ask the user (SKILL.md step 3) whether each platform shows its own native look or the app shows one shared look on
 all of them. Recommend the native look of the platform the user names as the main one; for Electron and Tauri, the
 operating system most of the users run. Then read each target platform's reference file.
 
