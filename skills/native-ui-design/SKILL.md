@@ -39,9 +39,11 @@ Before proposing a style, look at how the best products of the same category and
 - Write down what they share in two parts:
   - **Structure**: layout and density, sections, components, the UI library or framework when it shows.
   - **Visual personality**: how much colour and how it is used (a saturated brand colour filling whole sections, or
-    neutral pages with one accent), light or dark, imagery (photos of people, illustration, product UI in device
-    frames, video), the character of the type (rounded and friendly, geometric, editorial, technical), warmth and
-    energy, motion, and the tone of the copy.
+    neutral pages with one accent), the theme (light, dark, or a switch), imagery (photos of people, illustration,
+    product UI in device frames, video), decoration and its density (illustrated characters or people, colour bands,
+    flat curved section edges, floating fragments of the product such as speech bubbles and word chips, stickers,
+    sparkles), the character of the type (rounded and friendly, geometric, editorial, technical), warmth and energy,
+    motion, and the tone of the copy.
   The personality belongs to the category, not to a famous site: a language-learning, kids or fitness app is warm,
   colourful and full of people; a developer tool is often neutral and technical. Never carry one category's look into
   another.
@@ -69,6 +71,8 @@ paths. When another agent builds the design, hand it both parts and the screensh
     look.
   - **Brand colour**: the user's colour, if any; otherwise you pick one accent that meets contrast, not purple, and
     name it in the report.
+  - **Theme**: recommend what the category's products do: follow the system setting, light (or dark) by default with
+    a switch that remembers the choice, or one theme only.
   - **Motion level**: purposeful motion only (Recommended: it carries no risk of the AI look and stays light), or
     purposeful plus decorative effects (see step 5 › Motion).
 
@@ -115,8 +119,14 @@ lookup when it is chosen.
   controls and official kit, then a maintained, accessible library styled to the chosen look. Ask before adding a
   library, and look up its agent skill as step 4 does. Draw a custom control only when none of these has one, styled with the system or design tokens.
 - **Visual personality**: match the one step 2 recorded for the category and the style chosen in step 3: as much
-  colour, imagery and warmth as the category's products show. The rules of `ai-slop.md` remove habits; they do not
-  ask for less colour, fewer images or a plainer page.
+  colour, imagery, decoration and warmth as the category's products show. The rules of `ai-slop.md` remove habits;
+  they do not ask for less colour, fewer images or a plainer page.
+- **Decoration**, in the category's own visual language and at its density from step 2: colour bands, flat curved
+  section edges, people (photos, or illustrated people), floating fragments of the product (speech bubbles, word or
+  score chips), and sparse static stickers or sparkles that relate to the content. Illustrations and people come from
+  a licensed source ([references/libraries-and-motion.md](references/libraries-and-motion.md) › "Illustrations and
+  people"), saved into the project and recoloured to the palette; never traced from the studied products, never a
+  blurred, glowing or gradient shape (`ai-slop.md` rules 1 and 3).
 - **Type, colour and materials**: the system font through the platform's text styles, the system or theme colours
   (accent, dynamic colour), and materials through the platform's API (Liquid Glass, Mica). An imitation in CSS or
   images of a system material is not native.
@@ -136,7 +146,7 @@ lookup when it is chosen.
   One set per product. Every icon comes from that set, through its package, font or the set's own SVG files copied
   inline with the version noted; never an emoji, a Unicode glyph or an SVG drawn by hand.
 - **Accessibility and adaptation**, as the platform's guidelines define them (each reference file links the pages):
-  light and dark following the system setting, contrast, touch and click target sizes, text that scales with the
+  the theme chosen in step 3 (both themes complete and checked when there is a switch or the system decides), contrast, touch and click target sizes, text that scales with the
   user's setting, keyboard and screen reader use, headings in order without skipped levels (a mock or card inside
   the page included), and right-to-left layout when the product is translated. For a deep audit, use an
   accessibility skill.
@@ -150,7 +160,7 @@ lookup when it is chosen.
 
 - Go through each rule of `ai-slop.md`, the motion, icon and emoji rules above, and the accessibility pages of the
   platform.
-- When the app can run, take screenshots of each changed screen in light and dark mode, and at a phone width when it
+- When the app can run, take screenshots of each changed screen in every theme it offers, and at a phone width when it
   has one, and look at them; fix what breaks the guidelines. For the web, `web.md` › "Screenshots" gives the commands.
 - Check motion with reduce-motion on and off, and capture every animated element mid-animation and after it ends (mid
   scroll, after a click), not only at rest: a library can turn a keyframe into an unexpected transform.

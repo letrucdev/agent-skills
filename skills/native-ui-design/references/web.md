@@ -18,8 +18,13 @@ The other options of step 3 (a brand look, the user's own description) stay on o
   since `system-ui` is not meant for long text and can render Latin text poorly with some CJK system fonts. Avoid
   mixing `system-ui` headings with `sans-serif` paragraphs: on macOS that pairs San Francisco with Helvetica.
   https://developer.mozilla.org/en-US/docs/Web/CSS/font-family
-- **Theme**: `color-scheme: light dark` on the root and `prefers-color-scheme` or `light-dark()` for custom colours,
-  so light and dark follow the system; native form controls then follow too.
+- **Theme**, as chosen in SKILL.md step 3:
+  - following the system: `color-scheme: light dark` on the root and `prefers-color-scheme` or `light-dark()` for
+    custom colours; native form controls follow too.
+  - a default with a switch: store the choice (localStorage), apply it before the first paint so the page does not
+    flash (an inline script in the head, or the framework's theme library such as `next-themes`), set `color-scheme`
+    to the active theme, and give the switch an accessible name and state.
+  - one theme only: `color-scheme: light` (or `dark`) and one set of colours.
   https://developer.mozilla.org/en-US/docs/Web/CSS/color-scheme
 - **Controls**: native HTML elements (`button`, `select`, `dialog`, `details`, `input` types) before custom widgets.
 - **Icons**: the library the project uses; otherwise a maintained library that fits the style (Lucide, Phosphor,

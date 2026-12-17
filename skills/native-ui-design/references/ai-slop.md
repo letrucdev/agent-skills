@@ -14,8 +14,10 @@ chosen style is native, provided they come from the platform's API. An imitation
 Glass, a hand-made Mica) counts as slop. Likewise a look the user chose in SKILL.md step 3, such as the category's
 convention (a saturated brand colour filling sections, a dark monochrome page), keeps the traits it is defined by;
 the other rules still apply.
-A mock of the product's own interface (a board with task cards, an editor, a chat) shows real UI and is exempt from
-the layout rules 8 and 9. Every rule applies in full to everything else.
+A mock of the product's own interface (a board with task cards, an editor, a chat, phone frames with bubbles) shows
+real UI and is exempt from the layout rules 8 and 9. Decoration the category itself uses (colour bands, flat curved
+edges, illustrated people, floating product fragments, sparse static stickers) is not slop either. Every rule applies
+in full to everything else.
 
 ## Rules
 
@@ -24,7 +26,8 @@ Colour and surfaces
 1. Colours come from the platform, the design system or the user's brand; never a purple, violet or purple-to-blue
    gradient by habit, least of all on white. [1][2][4][5][7]
 2. Headings and figures in solid colour, without gradient text. [5][7]
-3. Backgrounds without decorative orbs, blurred blobs, radial halos, spotlight glows or coloured glow shadows. [4][5][7]
+3. Backgrounds without decorative orbs, blurred blobs, radial halos, spotlight glows or coloured glow shadows. Flat,
+   solid shapes (a curved section edge, a wave into the footer) are fine. [4][5][7]
 4. A hero that shows the product or its content, not a gradient wash or an abstract SVG. [3][4][6]
 5. A palette chosen for the product, not by reflex: a cream or beige background with a terracotta accent, or a
    near-black page with one neon accent. A dark theme that follows the system setting is not this. [3][4][5]
@@ -65,7 +68,7 @@ Icons and copy
     statistics), testimonials, customer logos and named people are marked on the page as placeholders, or left out;
     drafted product copy, sample data inside a product mock and plan limits ("up to 3 people") need no mark, as long
     as one note covers the pricing block when its prices are invented. [3]
-21. As much colour, imagery and warmth as the category's products show (SKILL.md step 2): a page reduced to grey text,
+21. As much colour, imagery, decoration and warmth as the category's products show (SKILL.md step 2): a page reduced to grey text,
     white space and one accent when its category is colourful and full of people is a generic look of its own.
 
 ## Sources

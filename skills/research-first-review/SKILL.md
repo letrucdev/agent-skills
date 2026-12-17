@@ -143,7 +143,7 @@ record is a must-fix whose fix names the constant, enum, helper, library, comman
   - the platform's own components, text styles, colours and materials through its API, not imitations; cite the
     guideline page;
   - icons from one set, in the skill's order; search for emoji, Unicode glyphs and inline hand-drawn SVG used as icons;
-  - light and dark following the system, text scaling, target sizes, headings in order, labels for screen readers;
+  - the theme chosen (every offered theme complete), decoration from a licensed source with its credit recorded, text scaling, target sizes, headings in order, labels for screen readers;
   - each rule of `ai-slop.md` broken outside the native defaults that file exempts;
 - **Business**: every rule, state, limit, permission and message in the business sources is implemented correctly in
   scope; nothing in scope contradicts them; nothing is built that they do not ask for. Quote the document line for

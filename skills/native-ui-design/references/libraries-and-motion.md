@@ -51,3 +51,21 @@ hover and press feedback, reveals, scroll-linked effects and state changes.
 Every web animation sits behind `@media (prefers-reduced-motion: no-preference)` or the library's equivalent
 (Motion's `useReducedMotion`, GSAP's `matchMedia`):
 https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
+
+## Illustrations and people
+
+Use the user's own photos and illustrations first. Otherwise take them from a set whose licence allows commercial use
+without attribution, download the files into the project (no hotlinking), recolour them to the palette, and record
+the source and licence in the repository (for example a `CREDITS.md`). Check the licence page each time; licences
+change.
+
+| Source | Licence (checked 2026-12) | Notes |
+|---|---|---|
+| Open Peeps, https://www.openpeeps.com/ | CC0 1.0 | Hand-drawn, mix-and-match people; SVG and PNG; meant to be recoloured |
+| Humaaans, https://www.humaaans.com/ | CC0 | Flat full-body people |
+| Open Doodles, https://www.opendoodles.com/ | CC0 | Sketchy people and scenes; SVG and PNG |
+| DiceBear, https://www.dicebear.com/licenses/ | MIT code; each style its own licence | Avatars generated as SVG with the npm library and saved; Notionists, Lorelei and Open Peeps styles are CC0; Personas, Micah, Adventurer and Big Smile are CC BY 4.0 (credit needed) |
+| unDraw, https://undraw.co/license | Own licence | Free, no credit, may modify; no hotlinking, no packs or AI training |
+
+Avoid sets that require visible credit on the free tier (Storyset) or whose default look is gradients (IRA Design).
+
