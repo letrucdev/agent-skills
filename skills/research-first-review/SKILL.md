@@ -125,6 +125,10 @@ record is a must-fix whose fix names the constant, enum, helper, library, comman
   - pagination, sorting, search and filtering done outside the database without a recorded approval and reason:
     search for rows fetched in full and then sliced, filtered, sorted or searched in backend code, endpoints that
     return a whole table, frontend components that page or filter full lists, and page sizes without a maximum;
+  - concurrency: search for check-then-act, read-modify-write, writes that a retry or a resent message repeats, and
+    rows read outside the lock; each needs a constraint, an atomic statement, a version check, a lock or an
+    idempotency key, in the order `database.md` › "Concurrency: no lost updates, no duplicates" gives, and a
+    concurrent test, otherwise must-fix;
   - the database's agent-skill lookup recorded (`database.md` › "Agent skills and review for every database change").
 - **Business**: every rule, state, limit, permission and message in the business sources is implemented correctly in
   scope; nothing in scope contradicts them; nothing is built that they do not ask for. Quote the document line for
