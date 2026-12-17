@@ -32,8 +32,10 @@ Before proposing a style, look at how the best products of the same category and
 - Name the category in a few words (an AI or developer tool's landing page, a team productivity app, a banking app, a
   photo editor for macOS) and pick 3 to 5 leading, current products in it. For a native app, include apps the
   platform's maker showcases (Apple Design Award winners, apps featured in the Microsoft Store or Google Play).
-- Open their sites or app pages and take screenshots when you can (`scripts/screenshot.mjs`, which stops after its
-  `--timeout`; skip a site that still hangs, and dismiss or ignore a cookie banner that covers the page). Note what they share: layout and density, type,
+- Open their sites or app pages and take screenshots when you can: `scripts/screenshot.mjs <url> <out.png>
+  --viewport-only --hide-cookie-banners` captures the first screen without the usual consent banners (add
+  `--hide '<selector>'` for one it misses, drop `--viewport-only` for the whole page). It stops after `--timeout`; skip
+  a site that still hangs. Note what they share: layout and density, type,
   colour and theme (light or dark), imagery (product screenshots, illustration, video), motion, the tone of the copy,
   and the UI library or framework they build on when it shows. For example, AI and developer-tool landing pages
   largely follow Vercel's look: dark or monochrome, product and code in view, tight sans type, restrained colour.
@@ -62,8 +64,8 @@ Done when the category's shared conventions are written down with 3 to 5 URLs.
   - **Motion level**: purposeful motion only (Recommended: it carries no risk of the AI look and stays light), or
     purposeful plus decorative effects (see step 5 › Motion).
 
-Ask these three questions in one round; the rest of `grill-me` (red flags, the confirmed decision list) runs only when
-the request has more open decisions than these.
+These three go into the first round of `grill-me`, together with any other open decision of the request; its closing
+decision list covers them too.
 
 Cross-platform apps need one more question: [references/cross-platform.md](references/cross-platform.md).
 
@@ -96,18 +98,19 @@ installs, what it covers) and ask before installing it. A skill that contradicts
 the conflict in the report.
 
 Done when every guideline page the design relies on has been read and its URL kept, the lookup ran for the platform
-and the UI framework (and for each library chosen in step 5, when there is one; native HTML and CSS need none), and
-each skill candidate has the user's decision.
+and the UI framework, and each skill candidate has the user's decision. A library added later in step 5 gets the same
+lookup when it is chosen.
 
 ## 5. Design
 
 - **Components**: in the order of `libraries-and-motion.md`: the project's library, then the platform's own
   controls and official kit, then a maintained, accessible library styled to the chosen look. Ask before adding a
-  library. Draw a custom control only when none of these has one, styled with the system or design tokens.
+  library, and look up its agent skill as step 4 does. Draw a custom control only when none of these has one, styled with the system or design tokens.
 - **Type, colour and materials**: the system font through the platform's text styles, the system or theme colours
   (accent, dynamic colour), and materials through the platform's API (Liquid Glass, Mica). An imitation in CSS or
   images of a system material is not native.
-- **Motion**, with the animation library order of `libraries-and-motion.md`:
+- **Motion**, with the animation library order of `libraries-and-motion.md`. The platform's own APIs cover most
+  motion; a library comes in only for what they cannot do, and an approved CDN or install is permission, not a reason:
   - Purposeful motion is the default: feedback on press, hover and drag; transitions between states, views and pages;
     one focal moment in the hero or a product demo that plays itself; content revealed once as it scrolls into view.
   - Decorative motion (parallax, scroll-linked transforms, an animated illustration of the product, cursor effects)

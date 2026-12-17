@@ -25,6 +25,9 @@ The other options of step 3 (a brand look, the user's own description) stay on o
 - **Icons**: the library the project uses; otherwise a maintained library that fits the style (Lucide, Phosphor,
   Material Symbols, Fluent UI System Icons). SF Symbols are licensed for Apple platforms only and cannot ship on the web.
 - **Libraries and motion**: [libraries-and-motion.md](libraries-and-motion.md) › "Web".
+- **Inline SVG icons**: the `hidden` property does nothing on an SVG element, and a CSS `display` rule overrides the
+  `hidden` attribute. Toggle a wrapping `span` or a class, and keep `[hidden] { display: none !important }` in the
+  stylesheet.
 
 ## Accessibility: WCAG 2.2 level AA
 
@@ -48,6 +51,10 @@ node $S index.html reduced.png --reduced-motion
 node $S index.html phone.png --width 390 --height 844 --scroll
 node $S index.html demo.png --click '#play-demo' --wait 600   # a frame mid-animation
 ```
+
+Without `--scroll`, content revealed on scroll stays hidden below the first screen: use it for every full-page
+capture of a page that reveals content. For a frame of a scroll-linked effect midway, capture the first screen with
+a shorter `--height` and `--viewport-only`.
 
 `--wait` sets the pause after loading and after a click (default 1500 ms); `--timeout` stops a page that hangs
 (default 60000 ms); set `CHROME` when Chrome is not in its usual place. Plain `chrome --headless --screenshot` freezes

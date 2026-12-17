@@ -3,6 +3,7 @@
 // Needs Node 22+ (built-in WebSocket) and Chrome; no npm packages.
 // Usage: node screenshot.mjs <url or file> <out.png> [--width 1440] [--height 900] [--dark] [--reduced-motion]
 //        [--scroll] [--click <css selector>] [--wait <ms after load or click, default 1500>] [--timeout <ms, default 60000>]
+//        [--viewport-only] [--hide <css selectors>] [--hide-cookie-banners]
 import { spawn } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -12,9 +13,12 @@ import { pathToFileURL } from 'node:url';
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(`--${name}`);
 const opt = (name, fallback) => (args.includes(`--${name}`) ? args[args.indexOf(`--${name}`) + 1] : fallback);
-const [target, out] = args.filter((a, i) => !a.startsWith('--') && !['--width', '--height', '--click', '--wait', '--timeout'].includes(args[i - 1]));
+const valued = ['--width', '--height', '--click', '--wait', '--timeout', '--hide'];
+const [target, out] = args.filter((a, i) => !a.startsWith('--') && !valued.includes(args[i - 1]));
+// shortcut: common consent-banner hooks only, for screenshots of other sites; add --hide for the rest.
+const COOKIE_BANNERS = '#onetrust-consent-sdk, #CybotCookiebotDialog, #usercentrics-root, .fc-consent-root, #truste-consent-track, [id*="cookie" i][role="dialog"], [class*="cookie-banner" i], [class*="consent-banner" i], [aria-label*="cookie" i]';
 if (!target || !out) {
-  console.error('Usage: node screenshot.mjs <url or file> <out.png> [--width 1440] [--height 900] [--dark] [--reduced-motion] [--scroll] [--click <selector>] [--wait <ms>] [--timeout <ms>]');
+  console.error('Usage: node screenshot.mjs <url or file> <out.png> [--width 1440] [--height 900] [--dark] [--reduced-motion] [--scroll] [--click <selector>] [--wait <ms>] [--timeout <ms>] [--viewport-only] [--hide <selectors>] [--hide-cookie-banners]');
   process.exit(2);
 }
 const width = Number(opt('width', 1440));
@@ -73,8 +77,15 @@ try {
     if (!result.value) throw new Error(`No element matches ${selector}`);
     await sleep(wait);
   }
+  const hide = [opt('hide'), flag('hide-cookie-banners') && COOKIE_BANNERS].filter(Boolean).join(', ');
+  if (hide) {
+    await evaluate(`(() => { const s = document.createElement('style');
+      s.textContent = ${JSON.stringify(hide)} + '{display:none !important}'; document.head.append(s);
+      document.documentElement.style.overflow = document.body.style.overflow = ''; })()`);
+    await sleep(200);
+  }
   const { cssContentSize } = await send('Page.getLayoutMetrics');
-  const { data } = await send('Page.captureScreenshot', {
+  const { data } = await send('Page.captureScreenshot', flag('viewport-only') ? { format: 'png' } : {
     format: 'png', captureBeyondViewport: true,
     clip: { x: 0, y: 0, width, height: Math.ceil(cssContentSize.height), scale: 1 },
   });

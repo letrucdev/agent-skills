@@ -32,8 +32,9 @@ Type
 
 6. Fonts chosen on purpose: the platform's system font for a native style; for a custom style, a face that fits the
    brand rather than Inter, Roboto, Space Grotesk or Fraunces by habit. [1][2][5][6]
-7. A clear type hierarchy from the platform's type scale or the design system, not one weight and size everywhere or
-   an oversized tight-tracked display heading. [5]
+7. A clear type hierarchy from the platform's type scale or the design system, not one weight and size everywhere.
+   The hero heading stays within the scale the studied products use, with letter-spacing no tighter than about
+   -0.03em. [5]
 
 Layout and components
 
@@ -49,7 +50,8 @@ Layout and components
     link and button. [3]
 15. A first screen without a big-number stats strip, metric pills or invented figures. [3][6]
 16. Motion with a purpose, as SKILL.md step 5 › Motion defines it: not the same fade-and-slide on every section, a
-    hover lift on every card, bounce easing, pulsing dots or marquees by habit. Decorative motion appears only when
+    hover lift on every card, bounce easing, pulsing dots or marquees by habit. Reveal on scroll only the one or two
+    sections whose content gains from it (a demo, a chart), not every section. Decorative motion appears only when
     the user approved it, and every animation honours the reduce-motion setting. [3][5][7]
 
 Icons and copy

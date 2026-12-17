@@ -36,7 +36,8 @@ Components, after the project's own library:
   React; the framework's equivalent elsewhere. A page with no framework uses native HTML elements.
 - shadcn/ui's default theme is itself a common AI look: change its colour, radius and type to the chosen style.
 
-Motion, in this order:
+Motion, in this order. A page without a framework usually needs no animation library at all: steps 1 and 2 cover
+hover and press feedback, reveals, scroll-linked effects and state changes.
 
 1. CSS transitions and animations, and scroll-driven animations where the browser supports them.
 2. The View Transitions API for changes between states and pages:
