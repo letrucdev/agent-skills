@@ -103,7 +103,9 @@ disagree, the higher one wins. Keep the URL of everything you rely on.
 1. **Official documentation**, read first, for every library, framework, platform API and protocol the change uses:
    - the reference guide, API docs, migration notes and known issues at the version in use;
    - the library's own repository (README, docs folder, samples, tests, changelog, issues);
-   - the specification for a protocol or format (RFC, W3C, ECMAScript, OWASP for security);
+   - the specification for a protocol or format (RFC, W3C, ECMAScript, OWASP for security; the security ones are listed
+     in [references/security.md](references/security.md) section 5, always checked and followed at their latest
+     version);
    - the installed source code in the dependency folder, to confirm a detail the docs leave out.
 
    Open the docs directly; a general web search is not reading them. Get the docs and repository URLs from the
